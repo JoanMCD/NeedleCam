@@ -48,9 +48,16 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 
 ## Kamera
 - **Przycisk:** przytrzymaj około 2 sekund, aby włączyć. Gdy przycisk jest u góry, obraz stoi prosto.
-- **Świeci czerwone światło:** ładowanie. **Światło miga:** bateria rozładowana.
 - **Wyłącza się sama** po około 2 minutach bez połączenia z programem.
 - Tak zachowują się nasze dwie kamery, inne modele mogą działać inaczej.
+
+| Światło | Znaczenie |
+|---|---|
+| Nie świeci | Kamera jest wyłączona |
+| Powoli miga na niebiesko (około 0,5 s świeci, 0,5 s nie) | Włączona, czeka na połączenie |
+| Świeci na niebiesko | Połączona |
+| Szybko miga na niebiesko (około 0,1 s świeci, 0,1 s nie) | Bateria prawie rozładowana |
+| Czerwone | Ładowanie. Razem z niebieskim wygląda na różowe: włączona i ładuje się. |
 
 Wszystkie zmiany: [CHANGELOG](CHANGELOG.md) (po angielsku)
 

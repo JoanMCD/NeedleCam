@@ -48,9 +48,16 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 
 ## La caméra
 - **Bouton :** appuyer environ 2 secondes pour allumer. Si le bouton est en haut, l'image est droite.
-- **Voyant rouge allumé :** en charge. **Voyant clignotant :** batterie vide.
 - **S'éteint seule** après environ 2 minutes sans connexion à un programme.
 - Observé sur nos deux caméras, d'autres modèles peuvent se comporter différemment.
+
+| Voyant | Signification |
+|---|---|
+| Éteint | La caméra est éteinte |
+| Bleu clignotant lent (environ 0,5 s allumé, 0,5 s éteint) | Allumée, attend une connexion |
+| Bleu fixe | Connectée |
+| Bleu clignotant rapide (environ 0,1 s allumé, 0,1 s éteint) | Batterie presque vide |
+| Rouge | En charge. Avec le bleu, il paraît rose : allumée et en charge. |
 
 Toutes les modifications : [CHANGELOG](CHANGELOG.md) (en anglais)
 

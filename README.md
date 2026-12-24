@@ -48,9 +48,16 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 
 ## The camera
 - **Button:** hold for about 2 seconds to switch on. If the button points up, the image is upright.
-- **Red light on:** charging. **Light blinking:** battery empty.
 - **Switches itself off** after about 2 minutes without a connection to a program.
 - Seen with our two cameras, other models may behave differently.
+
+| Light | Meaning |
+|---|---|
+| Off | Camera is off |
+| Blinking blue slowly (about 0.5 s on, 0.5 s off) | On, waiting for a connection |
+| Steady blue | Connected |
+| Blinking blue fast (about 0.1 s on, 0.1 s off) | Battery almost empty |
+| Red | Charging. Together with blue it looks pink: on and charging. |
 
 All changes: [CHANGELOG](CHANGELOG.md)
 

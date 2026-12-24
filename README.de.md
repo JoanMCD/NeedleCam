@@ -48,9 +48,16 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 
 ## Die Kamera
 - **Taster:** zum Einschalten etwa 2 Sekunden drücken. Zeigt der Taster nach oben, steht das Bild aufrecht.
-- **Rotes Licht leuchtet:** Akku lädt. **Licht blinkt:** Akku leer.
 - **Schaltet sich selbst aus** nach etwa 2 Minuten ohne Verbindung zu einem Programm.
 - So beobachtet an unseren zwei Kameras, andere Modelle können abweichen.
+
+| Licht | Bedeutung |
+|---|---|
+| Aus | Kamera ist aus |
+| Blinkt langsam blau (etwa 0,5 s an, 0,5 s aus) | An, wartet auf Verbindung |
+| Leuchtet blau | Verbunden |
+| Blinkt schnell blau (etwa 0,1 s an, 0,1 s aus) | Akku fast leer |
+| Rot | Akku lädt. Zusammen mit Blau wirkt es pink: an und lädt. |
 
 Alle Änderungen: [CHANGELOG](CHANGELOG.md) (englisch)
 
