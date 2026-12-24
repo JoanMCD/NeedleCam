@@ -74,16 +74,17 @@ class Glatt:
 class Ruhe:
     """Automatikfoto: meldet, wenn das Bild DAUER Sekunden ruhig war und das Motiv deutlich anders ist als beim letzten Mal.
     Abstand = mittlerer Unterschied, geteilt durch den Kontrast. Gemessen: ruhige Hand meist unter 0.35, anderes Motiv über 0.5."""
-    DAUER, TAKT, RUHIG, ANDERS = 3.0, 0.4, 0.45, 0.5
+    DAUER, TAKT, ANDERS = 3.0, 0.4, 0.5
+    RUHIG, UNRUHIG, GRAD = 0.55, 0.35, 8       # Bildgrenze bei ruhigem und bei bewegtem Lagewinkel (senkrecht nach unten springt er auch in Ruhe)
 
     def __init__(self):
-        self.ref, self.foto, self.seit, self.letzt, self.fertig = None, None, 0, 0, False
+        self.ref, self.foto, self.seit, self.letzt, self.fertig, self.winkel = None, None, 0, 0, False, None
 
     @staticmethod
     def abstand(a, b):
         return ImageStat.Stat(ImageChops.difference(a, b)).mean[0] / max(8, ImageStat.Stat(a).stddev[0])
 
-    def neu(self, im, zeit):
+    def neu(self, im, zeit, winkel=None):
         if zeit - self.letzt < self.TAKT:
             return False
         if zeit - self.letzt > 2:              # Aussetzer: neu anfangen
@@ -91,8 +92,9 @@ class Ruhe:
         self.letzt = zeit; k = im.convert("L").resize((64, 48), Image.Resampling.BOX).filter(ImageFilter.GaussianBlur(1))
         m = ImageStat.Stat(k).mean[0]          # Helligkeitsregelung der Kamera soll nicht stören
         k = k.point([max(0, min(255, round(i + 128 - m))) for i in range(256)])
-        if self.ref is None or self.abstand(k, self.ref) > self.RUHIG:
-            self.ref, self.seit, self.fertig = k, zeit, False
+        dreht = None not in (winkel, self.winkel) and abs((winkel - self.winkel + 180) % 360 - 180) > self.GRAD
+        if self.ref is None or self.abstand(k, self.ref) > (self.UNRUHIG if dreht else self.RUHIG):
+            self.ref, self.seit, self.fertig, self.winkel = k, zeit, False, winkel
         if self.fertig or zeit - self.seit < self.DAUER or (self.foto and self.abstand(k, self.foto) < self.ANDERS):
             return False
         self.foto, self.fertig = k, True; return True
@@ -525,7 +527,7 @@ class UI(QWidget):
         self.area.winkel = None if w is None else self.bild_d
         self.area.img = q.transformed(QTransform().rotate(-self.dreh)) if w is None and self.dreh else q
         self.area.update()
-        if self.ruhe and self.ruhe.neu(im, self.bild_t):
+        if self.ruhe and self.ruhe.neu(im, self.bild_t, getattr(j, "winkel", None)):
             self.foto()
 
     def speichern(self):
