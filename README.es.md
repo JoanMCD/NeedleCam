@@ -6,11 +6,17 @@
 
 Visor para cámaras de aguja Wi-Fi económicas en Windows y Linux (macOS experimental), pensado para la inspección en electrónica: soldaduras, conectores, zonas bajo los componentes. Sin móvil, sin app, sin nube.
 
+## Para qué sirve
+| Leer marcas diminutas en los componentes | Buscar puentes de soldadura entre los pines de un CI | Mirar debajo de los componentes |
+|:-:|:-:|:-:|
+| <img src="bilder/foto_beschriftung_1.jpg" width="270" alt="Leer marcas diminutas en los componentes"> | <img src="bilder/foto_pins_1.jpg" width="270" alt="Buscar puentes de soldadura entre los pines de un CI"> | <img src="bilder/foto_darunter_1.jpg" width="270" alt="Mirar debajo de los componentes"> |
+| <img src="bilder/foto_beschriftung_2.jpg" width="270" alt="Leer marcas diminutas en los componentes"> | <img src="bilder/foto_pins_2.jpg" width="270" alt="Buscar puentes de soldadura entre los pines de un CI"> | <img src="bilder/foto_darunter_2.jpg" width="270" alt="Mirar debajo de los componentes"> |
+
+<sub>Fotos originales hechas con la cámara, sin editar, 640 × 480 píxeles.</sub>
+
 ![NeedleCam](bilder/es.png)
 
 <img src="bilder/es_neu.png" width="420" alt="">
-
-<sub>Las capturas muestran una imagen de ejemplo dibujada.</sub>
 
 ## Cámaras compatibles
 Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`. Suelen venderse como cámaras para el oído con la app «EarVision». Probado con dos cámaras (firmware 111 y 125). El mismo hardware con otro nombre debería reconocerse, pero no se ha probado.

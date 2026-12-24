@@ -6,11 +6,17 @@
 
 Visionneuse pour caméras aiguille Wi-Fi bon marché sous Windows et Linux (macOS expérimental), conçue pour l'inspection en électronique : soudures, connecteurs, zones sous les composants. Sans téléphone, sans appli, sans cloud.
 
+## À quoi ça sert
+| Lire les petits marquages des composants | Chercher les ponts de soudure entre les broches d'un CI | Regarder sous les composants |
+|:-:|:-:|:-:|
+| <img src="bilder/foto_beschriftung_1.jpg" width="270" alt="Lire les petits marquages des composants"> | <img src="bilder/foto_pins_1.jpg" width="270" alt="Chercher les ponts de soudure entre les broches d'un CI"> | <img src="bilder/foto_darunter_1.jpg" width="270" alt="Regarder sous les composants"> |
+| <img src="bilder/foto_beschriftung_2.jpg" width="270" alt="Lire les petits marquages des composants"> | <img src="bilder/foto_pins_2.jpg" width="270" alt="Chercher les ponts de soudure entre les broches d'un CI"> | <img src="bilder/foto_darunter_2.jpg" width="270" alt="Regarder sous les composants"> |
+
+<sub>Photos originales prises avec la caméra, non retouchées, 640 × 480 pixels.</sub>
+
 ![NeedleCam](bilder/fr.png)
 
 <img src="bilder/fr_neu.png" width="420" alt="">
-
-<sub>Les captures montrent une image d'exemple dessinée.</sub>
 
 ## Caméras compatibles
 Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish-xxxxxx`. Elles sont généralement vendues comme caméras auriculaires avec l'appli « EarVision ». Testé avec deux caméras (firmware 111 et 125). Le même matériel sous un autre nom devrait être reconnu, mais cela n'a pas été testé.

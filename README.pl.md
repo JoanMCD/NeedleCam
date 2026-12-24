@@ -6,11 +6,17 @@
 
 Podgląd z niedrogich igłowych kamer Wi-Fi dla Windows i Linuksa (macOS eksperymentalnie), przeznaczony do inspekcji elektroniki: luty, złącza, miejsca pod elementami. Bez telefonu, bez aplikacji, bez chmury.
 
+## Do czego to służy
+| Odczytywanie drobnych oznaczeń na elementach | Szukanie zwarć lutowniczych między nóżkami układów | Zaglądanie pod elementy |
+|:-:|:-:|:-:|
+| <img src="bilder/foto_beschriftung_1.jpg" width="270" alt="Odczytywanie drobnych oznaczeń na elementach"> | <img src="bilder/foto_pins_1.jpg" width="270" alt="Szukanie zwarć lutowniczych między nóżkami układów"> | <img src="bilder/foto_darunter_1.jpg" width="270" alt="Zaglądanie pod elementy"> |
+| <img src="bilder/foto_beschriftung_2.jpg" width="270" alt="Odczytywanie drobnych oznaczeń na elementach"> | <img src="bilder/foto_pins_2.jpg" width="270" alt="Szukanie zwarć lutowniczych między nóżkami układów"> | <img src="bilder/foto_darunter_2.jpg" width="270" alt="Zaglądanie pod elementy"> |
+
+<sub>Oryginalne zdjęcia z kamery, bez obróbki, 640 × 480 pikseli.</sub>
+
 ![NeedleCam](bilder/pl.png)
 
 <img src="bilder/pl_neu.png" width="420" alt="">
-
-<sub>Zrzuty ekranu pokazują narysowany obraz przykładowy.</sub>
 
 ## Obsługiwane kamery
 Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-xxxxxx`. Zwykle są sprzedawane jako kamery do uszu z aplikacją „EarVision”. Sprawdzono z dwiema kamerami (firmware 111 i 125). Ten sam sprzęt pod inną nazwą powinien zostać rozpoznany, ale tego nie sprawdzono.

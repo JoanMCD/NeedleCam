@@ -6,11 +6,17 @@
 
 Viewer for cheap Wi-Fi needle cameras on Windows and Linux (macOS experimental), made for close-up inspection in electronics: solder joints, connectors, spots under components. No phone, no app, no cloud.
 
+## What you can do with it
+| Read tiny markings on components | Find solder bridges between IC pins | Look underneath components |
+|:-:|:-:|:-:|
+| <img src="bilder/foto_beschriftung_1.jpg" width="270" alt="Read tiny markings on components"> | <img src="bilder/foto_pins_1.jpg" width="270" alt="Find solder bridges between IC pins"> | <img src="bilder/foto_darunter_1.jpg" width="270" alt="Look underneath components"> |
+| <img src="bilder/foto_beschriftung_2.jpg" width="270" alt="Read tiny markings on components"> | <img src="bilder/foto_pins_2.jpg" width="270" alt="Find solder bridges between IC pins"> | <img src="bilder/foto_darunter_2.jpg" width="270" alt="Look underneath components"> |
+
+<sub>Original photos taken with the camera, unedited, 640 × 480 pixels.</sub>
+
 ![NeedleCam](bilder/en.png)
 
 <img src="bilder/en_neu.png" width="420" alt="">
-
-<sub>The screenshots show a drawn sample image.</sub>
 
 ## Supported cameras
 Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-xxxxxx`. They are usually sold as ear cameras (otoscopes) with the app "EarVision". Tested with two cameras (firmware 111 and 125). Identical hardware under another name should be recognized, but this is untested.

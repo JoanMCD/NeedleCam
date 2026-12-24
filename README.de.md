@@ -6,11 +6,17 @@
 
 Viewer für günstige WLAN-Nadelkameras unter Windows und Linux (macOS experimentell), gemacht für die Inspektion in der Elektronik: Lötstellen, Stecker, Stellen unter Bauteilen. Ohne Handy, ohne App, ohne Cloud.
 
+## Wofür das gut ist
+| Kleine Beschriftungen auf Bauteilen lesen | Lötbrücken an IC-Pins suchen | Unter Bauteile schauen |
+|:-:|:-:|:-:|
+| <img src="bilder/foto_beschriftung_1.jpg" width="270" alt="Kleine Beschriftungen auf Bauteilen lesen"> | <img src="bilder/foto_pins_1.jpg" width="270" alt="Lötbrücken an IC-Pins suchen"> | <img src="bilder/foto_darunter_1.jpg" width="270" alt="Unter Bauteile schauen"> |
+| <img src="bilder/foto_beschriftung_2.jpg" width="270" alt="Kleine Beschriftungen auf Bauteilen lesen"> | <img src="bilder/foto_pins_2.jpg" width="270" alt="Lötbrücken an IC-Pins suchen"> | <img src="bilder/foto_darunter_2.jpg" width="270" alt="Unter Bauteile schauen"> |
+
+<sub>Originalfotos mit der Kamera, unbearbeitet, 640 × 480 Pixel.</sub>
+
 ![NeedleCam](bilder/de.png)
 
 <img src="bilder/de_neu.png" width="420" alt="">
-
-<sub>Die Bildschirmfotos zeigen ein gezeichnetes Beispielbild.</sub>
 
 ## Unterstützte Kameras
 WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt. Verkauft werden sie meist als Ohrkamera mit der App „EarVision“. Getestet mit zwei Kameras (Firmware 111 und 125). Baugleiche Geräte mit anderem Namen sollten erkannt werden, das ist ungetestet.
