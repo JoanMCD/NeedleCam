@@ -1,0 +1,45 @@
+<img src="icon.png" width="96" align="right" alt="NeedleCam">
+
+# NeedleCam
+
+[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Русский](README.ru.md) · [Polski](README.pl.md)
+
+Visionneuse pour caméras aiguille Wi-Fi bon marché sous Windows et Linux (macOS expérimental), conçue pour l'inspection en électronique : soudures, connecteurs, zones sous les composants. Sans téléphone, sans appli, sans cloud.
+
+![NeedleCam](bilder/fr.png)
+
+<img src="bilder/fr_neu.png" width="420" alt="">
+
+<sub>Les captures montrent une image d'exemple dessinée.</sub>
+
+## Caméras compatibles
+Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish-xxxxxx`. Elles sont généralement vendues comme caméras auriculaires avec l'appli « EarVision ». Testé avec deux caméras (firmware 111 et 125). Le même matériel sous un autre nom devrait être reconnu, mais cela n'a pas été testé.
+
+**Ce n'est pas un dispositif médical.** Le logiciel est destiné à l'inspection technique.
+
+## Fonctions
+- Trouve la caméra, la réveille par Bluetooth, se connecte seule puis rétablit votre Wi-Fi habituel
+- Photo avec la barre d'espace ou un clic, son du déclencheur (désactivable), plein écran par double-clic
+- Bande des dernières photos, clic droit : pivoter, retourner, renommer, couper, copier, supprimer
+- Plusieurs caméras, chacune avec son nom et sa rotation d'image
+- Réglage de la lumière et niveau de batterie
+- Français, anglais, allemand, espagnol, russe, polonais
+
+## Prérequis
+- **Windows** 10 (1903 ou plus récent) ou 11, 64 bits, avec [Python](https://www.python.org/downloads/windows/) 3.10+ et le lanceur `py`
+- **Linux** avec NetworkManager, BlueZ, `iw` et Python 3.10+. Debian/Ubuntu/Mint : `sudo apt install python3-venv iw libxcb-cursor0`
+- **macOS** (expérimental, **jamais testé sur un vrai Mac**) avec Python 3.10+. Autorisez l'accès au Bluetooth et au réseau local.
+- Wi-Fi et Bluetooth. Un câble réseau est recommandé : sans lui, l'ordinateur est hors ligne pendant la diffusion (le programme demande avant).
+
+## Démarrage
+Windows : double-cliquez sur `start.bat`. Linux : `./start.sh`. macOS : `start.command`. Le premier démarrage télécharge les paquets Python et, sous Windows et Linux, crée une icône sur le bureau. Ne déplacez plus le dossier ensuite.
+
+Appuyez environ 2 secondes sur le bouton de la caméra et confirmez la nouvelle caméra une fois. Inutile de connaître son nom : si vous venez de l'allumer, c'est la vôtre.
+
+## En cas de problème
+- **La caméra n'accepte qu'un seul appareil.** Fermez l'appli du téléphone et déconnectez les autres ordinateurs. Après une coupure, éteignez puis rallumez la caméra.
+- Windows 11 n'affiche la liste Wi-Fi qu'aux programmes autorisés à accéder à la position. Le programme indique où l'activer.
+- Le journal se trouve dans `log.txt`, dans le dossier du programme. Il contient l'adresse Wi-Fi de la caméra, qui est aussi son mot de passe.
+
+## Licence
+[PolyForm Noncommercial 1.0.0](LICENSE.md) : gratuit pour un usage privé et tout autre usage non commercial, l'usage commercial n'est pas autorisé. Aucun lien avec le fabricant de la caméra ou de l'appli.

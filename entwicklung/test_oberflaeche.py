@@ -1,0 +1,66 @@
+"""Prüft die Oberfläche gegen nachgebildete_kamera.py (wird selbst gestartet). Aufruf: python entwicklung/test_oberflaeche.py
+Einstellungen und Fotos liegen in einem Temp-Ordner. Braucht einen Bildschirm oder QT_QPA_PLATFORM=offscreen."""
+import pathlib, sys, tempfile
+sys.dont_write_bytecode = True
+ORDNER = pathlib.Path(__file__).resolve().parent.parent; TMP = tempfile.mkdtemp()
+sys.path.insert(0, str(ORDNER))
+import subprocess
+KAM = subprocess.Popen([sys.executable, str(ORDNER / "entwicklung/nachgebildete_kamera.py")])
+import sys, os, time, threading
+sys.argv=["x","--test","127.0.0.1"]
+import needlecam as o; o.LOG=None; o.uebersetzt=o.uebersetzer("de")
+from PySide6.QtCore import Qt,QTimer,QPoint
+from PySide6.QtWidgets import QApplication,QMessageBox
+from PySide6.QtTest import QTest
+o.DATEN=o.pathlib.Path(TMP+"/d"); o.FOTOS=o.pathlib.Path(TMP+"/f"); o.DATEN.mkdir()
+(o.DATEN/"einstellungen.json").write_text('{"je_kamera":{"":{"dreh":270}}}')
+app=QApplication(sys.argv); app.setQuitOnLastWindowClosed(False); u=o.UI(None); auf=[]; u.oeffnen=lambda p:auf.append(p)
+from PySide6.QtCore import QEventLoop
+def warte(ms):
+    l=QEventLoop(); QTimer.singleShot(ms,l.quit); l.exec()
+n=lambda:len(list(o.FOTOS.glob("*.jpg"))); L=lambda *a:print(*a,flush=True); w=warte; LB=Qt.MouseButton.LeftButton
+FEHLER=[]
+def erw(name,ist,soll): (L("OK  " if ist==soll else "FEHL",name,ist), FEHLER.append(name) if ist!=soll else 0)
+w(3000); u.activateWindow()
+erw("Bilder laufen",u.net.frames>20,True); L(u.lab.text())
+erw("Akku voll",u.akku_lab.text(),"Akku 77 % ⚡"); erw("Statuszeile ohne Akku","Akku" in u.lab.text(),False)
+QTest.keyClick(u,Qt.Key.Key_Space); erw("Leertaste",n(),1)
+QTest.mouseClick(u.area,LB); w(800); erw("Klick",n(),2)
+QTest.mouseClick(u.area,LB); QTest.mouseDClick(u.area,LB); w(900); erw("Doppelklick kein Foto",n(),2); erw("Vollbild",(u.isFullScreen(),u.leiste.isVisible(),u.bar.isVisible()),(True,False,False))
+QTest.keyClick(u,Qt.Key.Key_Space); erw("Foto im Vollbild",(n(),u.leiste.isVisible()),(3,False))
+QTest.keyClick(u,Qt.Key.Key_Escape); w(100); erw("Esc",(u.isFullScreen(),u.leiste.isVisible()),(False,True))
+for _ in range(6): u.foto(); w(60)
+erw("Leiste",(n(),u.fotos.count()),(9,6)); w(300); u.grab().save(TMP+"/bild.png")
+sorted(o.FOTOS.glob("*.jpg"))[-1].unlink(); w(700)
+erw("gelöscht",u.fotos.itemAt(0).widget().toolTip(),sorted(o.FOTOS.glob("*.jpg"))[-1].name)
+erw("Format",o.Image.open(sorted(o.FOTOS.glob("*.jpg"))[0]).size,(480,640))
+u.fotos.itemAt(0).widget().click(); u.verzeichnis(); erw("öffnen",len(auf),2)
+u.neue_kamera("softish-abc123"); w(100); m=u.findChild(QMessageBox); [b.click() for b in m.buttons() if b.text()=="Ja"]; w(100)
+erw("neue Kamera",(u.net.bekannt,u.combo.count()),(["softish-abc123"],2))
+u.regler.setValue(40); u.drehen(); w(400); c=o.json.loads((o.DATEN/"einstellungen.json").read_text()); erw("gespeichert",(c["led"],c["kameras"],c["je_kamera"][""]["dreh"]),(40,["softish-abc123"],180))
+# Kontextmenü
+import time as _t
+f=o.fotos_neueste()[1]; m0=f.stat().st_mtime_ns; g0=o.Image.open(f).size; M=u.foto_menue(f); tx=[a.text() for a in M.actions() if a.text()]; erw("Menü",tx,["Öffnen","Nach links drehen","Nach rechts drehen","Spiegeln","Ausschneiden","Kopieren","Umbenennen …","Löschen"]); A={a.text():a for a in M.actions()}
+A["Nach links drehen"].trigger(); erw("gedreht, Zeit gleich",(o.Image.open(f).size,f.stat().st_mtime_ns==m0),(g0[::-1],True))
+q=o.Image.new("RGB",(80,40),"red"); q.paste("blue",(0,0,40,40)); q.save(f,quality=95); os.utime(f,ns=(m0,m0))
+A["Spiegeln"].trigger(); erw("gespiegelt",o.Image.open(f).getpixel((5,5))[0]>200,True)
+A["Nach rechts drehen"].trigger(); erw("rechts: links(rot) nach oben",(o.Image.open(f).size,o.Image.open(f).getpixel((5,5))[0]>200),((40,80),True))
+A["Ausschneiden"].trigger(); d=app.clipboard().mimeData(); erw("Ausschneiden",bytes(d.data("x-special/gnome-copied-files")).decode(),"cut\n"+f.as_uri())
+A["Kopieren"].trigger(); d=app.clipboard().mimeData(); erw("Kopieren",(bytes(d.data("x-special/gnome-copied-files"))[:5],d.hasImage()),(b"copy\n",True))
+o.QInputDialog.getText=staticmethod(lambda *a,**k:("Lötstelle/ Ä*1 ",True)); A["Umbenennen …"].trigger(); f2=f.with_name("Lötstelle Ä1.jpg"); erw("umbenannt, Reihenfolge bleibt",(f2.exists(),f.exists(),o.fotos_neueste()[1].name),(True,False,f2.name))
+f3=o.fotos_neueste()[0]; u.foto_umbenennen(f3); erw("Name schon da",(f3.exists(),"gibt es schon" in u.lab.text()),(True,True))
+o.QFile=type("Q",(),{"moveToTrash":staticmethod(lambda p:(os.unlink(p),True)[1])}); k=n(); u.foto_loeschen(f2); erw("gelöscht",(f2.exists(),n()),(False,k-1)); L("    ",u.lab.text())
+# Kameras, Ton
+u.info(); w(150); m=[x for x in u.findChildren(QMessageBox) if x.isVisible()][-1]; k0=len(auf); m.grab().save(TMP+"/info.png"); erw("Info",(o.VERSION in m.text(),"nicht gewerbliche" in m.informativeText()),(True,True)); [b.click() for b in m.buttons() if b.text()=="Lizenz anzeigen"]; w(50); erw("Lizenz",str(auf[-1]).endswith("LICENSE.md") and auf[-1].exists(),True);
+u.menue_fuellen(); T0=[a.text() for a in u.menue.actions() if a.text()]; erw("Menü ☰",T0,["softish-abc123","Kamera benennen …","Kamera vergessen","Ton beim Foto","Über NeedleCam …"])
+o.QInputDialog.getText=staticmethod(lambda *a,**k:("Küche",True)); u.kamera_benennen("softish-abc123"); erw("benannt",(u.combo.itemText(1),u.combo.itemData(1)),("Küche","softish-abc123"))
+rufe=[]; P0=o.subprocess.Popen; o.subprocess.Popen=lambda a,**k:(rufe.append(a),type("X",(),{"wait":lambda s:0})())[1]; u.foto(); u.ton_schalten(False); u.foto(); erw("Ton nur wenn an",len(rufe),1); o.subprocess.Popen=P0
+u.net.aktiv="A"; u.drehen(); u.drehen(); u.net.aktiv="B"; erw("Drehung je Kamera",(u.dreh,u.von("A")["dreh"]),(0,180)); u.net.bekannt+=["A","B"]; u.net.aktiv=None
+u.kamera_vergessen("softish-abc123"); erw("vergessen",(u.net.bekannt,u.combo.count()),(["A","B"],3))
+o.LOG=o.pathlib.Path(o.DATEN/"l.txt"); [o_log("x"*990) for o_log in [o.log]*0]
+sys_out=sys.stdout; sys.stdout=None
+for i in range(450): o.log(i,"ü"*500)
+sys.stdout=sys_out; z=o.LOG.read_text("utf-8").splitlines(); erw("Protokoll begrenzt",(o.LOG.stat().st_size<=202000,z[-1].split()[1],len(z[0])>500),(True,"449",True))
+u.s_akku.emit(15,False); erw("Akku leer rot",(u.akku_lab.text(),"d00000" in u.akku_lab.styleSheet()),("Akku 15 %",True)); u.bild_t=0; u.net.stop.set(); w(300); erw("Akku ohne Kamera",u.akku_lab.text(),"Akku –"); k=n(); u.bild_t=0; u.foto(); erw("altes Bild kein Foto",n(),k)
+QTimer.singleShot(0,u.close); t=time.time(); app.exec(); erw("Ende schnell",time.time()-t<3,True)
+KAM.wait(30); print("Fehler:", FEHLER or "keine"); sys.exit(bool(FEHLER))

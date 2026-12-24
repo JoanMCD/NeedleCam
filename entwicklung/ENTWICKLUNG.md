@@ -1,0 +1,37 @@
+# Entwicklungsnotizen NeedleCam
+
+## Dateien
+| Datei | Inhalt |
+|---|---|
+| `needlecam.py` | Oberfläche (Qt), Netz-Thread, Fotos, Einstellungen |
+| `plattform.py` | Kameraerkennung, Bluetooth-Suche und Wecken (bleak) |
+| `plattform_windows.py` | WLAN über `wlanapi.dll` (ctypes), Adapterbindung über `IP_UNICAST_IF` |
+| `plattform_linux.py` | NetworkManager-Profil mit eigener Routing-Tabelle 1921, Wecken direkt per ATT |
+| `plattform_mac.py` | `networksetup`/CoreWLAN, **nie auf einem Mac getestet** |
+| `texte.py` | Übersetzungen, Schlüssel ist der deutsche Text |
+| `entwicklung/` | Tests, nachgebildete Kamera, Mithör-Werkzeug, Symbol |
+
+Jede Plattform hat dieselben Funktionen: `adapter`, `netze`, `verbinden`, `binden`, `trennen` und `bt` (`finden`, `wecken`, `suchen`, `zu`).
+
+## Tests (unter Linux)
+```
+QT_QPA_PLATFORM=offscreen .venv/bin/python entwicklung/test_oberflaeche.py
+QT_QPA_PLATFORM=offscreen .venv/bin/python entwicklung/test_teile.py
+```
+
+## Erkenntnisse über die Kameras
+- Name endet auf die letzten drei Bytes der WLAN-Adresse in umgekehrter Reihenfolge. Passwort = WLAN-Adresse ohne Doppelpunkte.
+- Bluetooth-Herstellerdaten 0x270f: 6 Byte fest, danach die WLAN-Adresse.
+- Das WLAN startet erst, nachdem per Bluetooth der Wert 0099 gelesen wurde. Die gelesenen Werte wechseln, Bedeutung unbekannt.
+- **Nur ein Gerät gleichzeitig.** Ist der Platz belegt, lehnt die Kamera mit Statuscode 17 ab, unter Windows Grund 0x38002. Auch nach einem Funkabriss kann der alte Platz noch eine Weile belegt sein: Kamera aus- und einschalten. Wer ihn belegt, zeigt `wer_funkt.py`.
+- Ohne Stream schaltet sie sich nach etwa 2 Minuten ab.
+- Der Taster lässt sich nicht als Foto-Auslöser nutzen, beim Drücken kommt kein Signal.
+- BlueZ findet den Bluetooth-Dienst nicht, daher unter Linux der direkte Weg. Schlägt der Aufbau mit ENOSYS fehl, ist meist der Funk schwach.
+- Windows 11 ab 24H2 gibt die WLAN-Liste nur mit Standortfreigabe heraus. Fehler 0x80342002 = WLAN ausgeschaltet.
+- Keine Firmware-Befehle senden: Update-Weg vorhanden, aber kein Rettungsweg.
+
+## Stand 24.12.2026 (0.2.1)
+- Linux: Bild mit echter Kamera OK, 6 Minuten ohne Abbruch.
+- Windows 11: Bild mit 0.1.0 OK. Ab 0.2.0 noch nicht bestätigt, vor allem Ton und Ausschneiden.
+- macOS: ungetestet.
+- Übersetzungen es, fr, ru, pl: von niemandem gegengelesen, der die Sprache spricht.

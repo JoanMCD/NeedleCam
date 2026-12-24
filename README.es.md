@@ -1,0 +1,45 @@
+<img src="icon.png" width="96" align="right" alt="NeedleCam">
+
+# NeedleCam
+
+[English](README.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md)
+
+Visor para cámaras de aguja Wi-Fi económicas en Windows y Linux (macOS experimental), pensado para la inspección en electrónica: soldaduras, conectores, zonas bajo los componentes. Sin móvil, sin app, sin nube.
+
+![NeedleCam](bilder/es.png)
+
+<img src="bilder/es_neu.png" width="420" alt="">
+
+<sub>Las capturas muestran una imagen de ejemplo dibujada.</sub>
+
+## Cámaras compatibles
+Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`. Suelen venderse como cámaras para el oído con la app «EarVision». Probado con dos cámaras (firmware 111 y 125). El mismo hardware con otro nombre debería reconocerse, pero no se ha probado.
+
+**No es un producto sanitario.** El programa está pensado para la inspección técnica.
+
+## Funciones
+- Encuentra la cámara, la activa por Bluetooth, se conecta sola y después restablece tu Wi-Fi habitual
+- Foto con la barra espaciadora o un clic, sonido de disparo (desactivable), pantalla completa con doble clic
+- Tira con las últimas fotos, clic derecho: girar, reflejar, cambiar nombre, cortar, copiar, eliminar
+- Varias cámaras, cada una con su nombre y su giro de imagen
+- Control de luz y nivel de batería
+- Español, inglés, alemán, francés, ruso, polaco
+
+## Requisitos
+- **Windows** 10 (1903 o posterior) u 11, 64 bits, con [Python](https://www.python.org/downloads/windows/) 3.10+ incluido el lanzador `py`
+- **Linux** con NetworkManager, BlueZ, `iw` y Python 3.10+. Debian/Ubuntu/Mint: `sudo apt install python3-venv iw libxcb-cursor0`
+- **macOS** (experimental, **nunca probado en un Mac real**) con Python 3.10+. Permite el acceso a Bluetooth y a la red local.
+- Wi-Fi y Bluetooth. Se recomienda un cable de red: sin él, el equipo queda sin conexión mientras la cámara transmite (el programa pregunta antes).
+
+## Inicio
+Windows: doble clic en `start.bat`. Linux: `./start.sh`. macOS: `start.command`. La primera vez se descargan los paquetes de Python y, en Windows y Linux, se crea un icono en el escritorio. Después no muevas la carpeta.
+
+Mantén pulsado el botón de la cámara unos 2 segundos y confirma la nueva cámara una vez. No necesitas conocer su nombre: si acabas de encenderla, es la tuya.
+
+## Si no funciona
+- **La cámara solo admite un dispositivo.** Cierra la app del móvil y desconecta otros equipos. Si se corta la conexión, apaga y enciende la cámara.
+- Windows 11 solo muestra la lista de redes Wi-Fi a programas con permiso de ubicación. El programa indica dónde activarlo.
+- El registro está en `log.txt`, en la carpeta del programa. Contiene la dirección Wi-Fi de la cámara, que también es su contraseña.
+
+## Licencia
+[PolyForm Noncommercial 1.0.0](LICENSE.md): gratis para uso privado y otros usos no comerciales; no se permite el uso comercial. Sin relación con el fabricante de la cámara o de la app.
