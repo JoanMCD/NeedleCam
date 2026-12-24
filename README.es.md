@@ -6,6 +6,8 @@
 
 Visor para cámaras de aguja Wi-Fi económicas en Windows y Linux (macOS experimental), pensado para la inspección en electrónica: soldaduras, conectores, zonas bajo los componentes. Sin móvil, sin app, sin nube.
 
+**[⬇ Descargar NeedleCam (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – descomprimir e iniciar como se describe abajo
+
 ## Para qué sirve
 | Leer marcas diminutas en los componentes | Buscar puentes de soldadura entre los pines de un CI | Mirar debajo de los componentes |
 |:-:|:-:|:-:|

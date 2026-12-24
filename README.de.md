@@ -6,6 +6,8 @@
 
 Viewer für günstige WLAN-Nadelkameras unter Windows und Linux (macOS experimentell), gemacht für die Inspektion in der Elektronik: Lötstellen, Stecker, Stellen unter Bauteilen. Ohne Handy, ohne App, ohne Cloud.
 
+**[⬇ NeedleCam herunterladen (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – entpacken, dann starten wie unten beschrieben
+
 ## Wofür das gut ist
 | Kleine Beschriftungen auf Bauteilen lesen | Lötbrücken an IC-Pins suchen | Unter Bauteile schauen |
 |:-:|:-:|:-:|

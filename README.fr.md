@@ -6,6 +6,8 @@
 
 Visionneuse pour caméras aiguille Wi-Fi bon marché sous Windows et Linux (macOS expérimental), conçue pour l'inspection en électronique : soudures, connecteurs, zones sous les composants. Sans téléphone, sans appli, sans cloud.
 
+**[⬇ Télécharger NeedleCam (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – décompresser, puis démarrer comme indiqué ci-dessous
+
 ## À quoi ça sert
 | Lire les petits marquages des composants | Chercher les ponts de soudure entre les broches d'un CI | Regarder sous les composants |
 |:-:|:-:|:-:|

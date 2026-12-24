@@ -6,6 +6,8 @@
 
 Viewer for cheap Wi-Fi needle cameras on Windows and Linux (macOS experimental), made for close-up inspection in electronics: solder joints, connectors, spots under components. No phone, no app, no cloud.
 
+**[⬇ Download NeedleCam (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – unzip, then start as described below
+
 ## What you can do with it
 | Read tiny markings on components | Find solder bridges between IC pins | Look underneath components |
 |:-:|:-:|:-:|
