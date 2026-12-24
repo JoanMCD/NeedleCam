@@ -27,7 +27,7 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 
 ## Funkcje
 - Znajduje kamerę, wybudza ją przez Bluetooth, sam się łączy, a potem przywraca zwykłe Wi-Fi
-- Zdjęcie spacją lub kliknięciem, dźwięk migawki (można wyłączyć), pełny ekran podwójnym kliknięciem
+- Zdjęcie spacją lub kliknięciem w obraz na żywo, dźwięk migawki (można wyłączyć), pełny ekran podwójnym kliknięciem
 - Pasek ostatnich zdjęć, prawy przycisk: obróć, odbij, zmień nazwę, wytnij, kopiuj, usuń
 - Kilka kamer, każda z własną nazwą i własnym obrotem obrazu
 - Regulacja światła i stan baterii

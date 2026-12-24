@@ -27,7 +27,7 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 
 ## Funciones
 - Encuentra la cámara, la activa por Bluetooth, se conecta sola y después restablece tu Wi-Fi habitual
-- Foto con la barra espaciadora o un clic, sonido de disparo (desactivable), pantalla completa con doble clic
+- Foto con la barra espaciadora o un clic en la imagen en directo, sonido de disparo (desactivable), pantalla completa con doble clic
 - Tira con las últimas fotos, clic derecho: girar, reflejar, cambiar nombre, cortar, copiar, eliminar
 - Varias cámaras, cada una con su nombre y su giro de imagen
 - Control de luz y nivel de batería

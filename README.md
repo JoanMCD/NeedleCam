@@ -27,7 +27,7 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 
 ## Features
 - Finds the camera, wakes it up via Bluetooth, connects by itself and restores your normal Wi-Fi afterwards
-- Photo with the space bar or a click, shutter sound (can be turned off), full screen with a double click
+- Photo with the space bar or a click into the live image, shutter sound (can be turned off), full screen with a double click
 - Strip with the latest photos, right-click to rotate, mirror, rename, cut, copy or delete
 - Several cameras, each with its own name and image rotation
 - Light control and battery level

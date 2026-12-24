@@ -27,7 +27,7 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 
 ## Funktionen
 - Findet die Kamera, weckt sie per Bluetooth, verbindet sich selbst und stellt danach dein normales WLAN wieder her
-- Foto mit Leertaste oder Klick, Auslöseton (abschaltbar), Vollbild mit Doppelklick
+- Foto mit Leertaste oder Klick ins Livebild, Auslöseton (abschaltbar), Vollbild mit Doppelklick
 - Leiste mit den letzten Fotos, Rechtsklick: drehen, spiegeln, umbenennen, ausschneiden, kopieren, löschen
 - Mehrere Kameras, jede mit eigenem Namen und eigener Bilddrehung
 - Lichtregler und Akkustand
