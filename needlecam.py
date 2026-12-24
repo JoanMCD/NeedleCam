@@ -7,10 +7,10 @@ Es werden nur gesendet: 10 01 Info, 10 03 Licht, 20 01 Start, 20 02 Stopp. Keine
   python needlecam.py             normal
   python needlecam.py --test IP   ohne WLAN, gegen eine nachgebildete Kamera
 """
-import datetime, io, json, os, pathlib, random, select, shutil, signal, socket, subprocess, sys, threading, time
-from PIL import Image, ImageOps
-from PySide6.QtCore import QFileSystemWatcher, QFile, QLocale, QLockFile, QMimeData, QRectF, QSize, QStandardPaths, Qt, QTimer, QUrl, Signal, qVersion
-from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImage, QKeySequence, QPainter, QPixmap, QShortcut, QTransform
+import datetime, io, json, os, pathlib, random, select, shutil, signal, socket, struct, subprocess, sys, threading, time
+from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
+from PySide6.QtCore import QFileSystemWatcher, QFile, QLocale, QLockFile, QMimeData, QPointF, QRectF, QSize, QStandardPaths, Qt, QTimer, QUrl, Signal, qVersion
+from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImage, QKeySequence, QPainter, QPixmap, QPolygonF, QShortcut, QTransform
 from PySide6.QtWidgets import (QApplication, QComboBox, QHBoxLayout, QInputDialog, QLabel, QMenu, QMessageBox, QPushButton, QSlider, QToolButton,
                                QVBoxLayout, QWidget)
 
@@ -27,7 +27,7 @@ DATEN = pathlib.Path(QStandardPaths.writableLocation(QStandardPaths.StandardLoca
 FOTOS = pathlib.Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.PicturesLocation)) / NAME
 LOG, LOG_MAX = ORDNER / "log.txt", 200_000      # Byte, danach fällt die ältere Hälfte weg
 logsperre = threading.Lock()
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 uebersetzt = uebersetzer((QLocale.system().uiLanguages() or ["en"])[0][:2])     # Sprache des Systems
 
 
@@ -51,8 +51,53 @@ def log(*a):
                 pass
 
 
+class Jpeg(bytes):
+    """Ein Kamerabild mit dem Lagewinkel des Sensors in Grad (None = keiner). Um -winkel gedreht steht es aufrecht."""
+    winkel = None
+
+
+class Glatt:
+    """Beruhigt den Lagewinkel. Zeigt die Kamera senkrecht nach unten, springt er: Einzelne Sprünge werden abgewartet."""
+    def __init__(self):
+        self.wert, self.sprung = None, 0
+
+    def neu(self, w):
+        if self.wert is None:
+            self.wert = w
+        d = (w - self.wert + 180) % 360 - 180          # kürzester Weg
+        self.sprung = self.sprung + 1 if abs(d) > 40 else 0
+        if self.sprung in (0, 4):                      # vierter Wert in Folge: Die Kamera wurde wirklich schnell gedreht
+            self.wert += d * (1 if self.sprung else 0.4 if abs(d) > 2 else 0.15); self.sprung = 0
+        return self.wert
+
+
+class Ruhe:
+    """Automatikfoto: meldet einmal, wenn das Bild DAUER Sekunden ruhig war. Danach erst wieder nach einer Bewegung."""
+    DAUER, TAKT, GRENZE = 3.0, 0.4, 6.0        # Grenze = mittlerer Helligkeitsunterschied, ruhige Hand liegt darunter
+
+    def __init__(self):
+        self.ref, self.seit, self.letzt, self.fertig, self.anders = None, 0, 0, False, 0
+
+    def neu(self, im, zeit):
+        if zeit - self.letzt < self.TAKT:
+            return False
+        if zeit - self.letzt > 2:              # Aussetzer: neu anfangen
+            self.ref = None
+        self.letzt = zeit; k = im.convert("L").resize((64, 48), Image.Resampling.BOX).filter(ImageFilter.GaussianBlur(1))
+        k = k.point([max(0, min(255, round(i + 128 - ImageStat.Stat(k).mean[0]))) for i in range(256)])     # Helligkeitsregelung stört nicht
+        if self.ref is None or ImageStat.Stat(ImageChops.difference(k, self.ref)).mean[0] > self.GRENZE:
+            self.anders += 1
+            if self.ref is None or not self.fertig or self.anders >= 2:       # nach dem Foto zählt ein einzelnes gestörtes Bild nicht
+                self.ref, self.seit, self.fertig, self.anders = k, zeit, False, 0
+            return False
+        self.anders = 0
+        if self.fertig or zeit - self.seit < self.DAUER:
+            return False
+        self.fertig = True; return True
+
+
 class Assembler:
-    """24-Byte-Kopf: [0] Bildnummer, [1] Teil, [2] Anzahl Teile; danach JPEG-Daten."""
+    """24-Byte-Kopf: [0] Bildnummer, [1] Teil, [2] Anzahl Teile, [3-6] Lagewinkel (float32, Grad); danach JPEG-Daten."""
     def __init__(self):
         self.frames = {}
 
@@ -70,7 +115,12 @@ class Assembler:
         self.frames.pop(d[0])
         b = b"".join(parts[i] for i in sorted(parts))
         i, j = b.find(b"\xff\xd8"), b.rfind(b"\xff\xd9")
-        return b[i:j + 2] if 0 <= i < j else None
+        if not 0 <= i < j:
+            return None
+        bild, w = Jpeg(b[i:j + 2]), struct.unpack("<f", d[3:7])[0]
+        if abs(w) < 1e5:                       # zählt evtl. über mehrere Umdrehungen weiter; schließt auch NaN aus
+            bild.winkel = w % 360
+        return bild
 
 
 class Net(threading.Thread):
@@ -245,7 +295,7 @@ def fotos_neueste():
 class Bild(QWidget):
     """Livebild. Einfacher Klick = Foto (Bild vom Moment des Klicks), Doppelklick = Vollbild."""
     def __init__(self, ui):
-        super().__init__(); self.ui, self.img, self.blitz, self.merk = ui, None, False, None
+        super().__init__(); self.ui, self.img, self.winkel, self.oben, self.blitz, self.merk = ui, None, None, None, False, None
         self.setMinimumSize(320, 240)
         self.t = QTimer(self, singleShot=True); self.t.timeout.connect(lambda: ui.sichern(*self.merk))
 
@@ -253,15 +303,32 @@ class Bild(QWidget):
         p = QPainter(self); p.fillRect(self.rect(), Qt.GlobalColor.black)
         if self.img:
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-            g = self.img.size().scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatio)
-            r = QRectF((self.width() - g.width()) / 2, (self.height() - g.height()) / 2, g.width(), g.height())
-            p.drawImage(r, self.img)
+            if self.winkel is not None:        # Drehungsausgleich: feste Größe, damit das Bild beim Drehen nicht pumpt
+                b, h = self.img.width(), self.img.height(); k = min(self.width(), self.height()) / max(b, h)
+                p.save(); p.translate(self.width() / 2, self.height() / 2); p.rotate(-self.winkel); p.scale(k, k)
+                p.drawImage(QRectF(-b / 2, -h / 2, b, h), self.img); p.restore()
+                r = QRectF(self.rect())
+            else:
+                g = self.img.size().scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatio)
+                r = QRectF((self.width() - g.width()) / 2, (self.height() - g.height()) / 2, g.width(), g.height())
+                p.drawImage(r, self.img)
+            if self.oben is not None:
+                self.zeiger(p)
             if self.blitz:
                 pen = p.pen(); pen.setColor(QColor("white")); pen.setWidth(12); p.setPen(pen); p.drawRect(r)
 
+    def zeiger(self, p):
+        """Kleiner Lagezeiger oben rechts: Der Pfeil zeigt, wo im Bild oben ist."""
+        p.save(); p.setRenderHint(QPainter.RenderHint.Antialiasing); p.translate(self.width() - 46, 46)
+        p.setPen(QColor(255, 255, 255, 160)); p.setBrush(QColor(0, 0, 0, 130)); p.drawEllipse(QPointF(0, 0), 34, 34)
+        p.rotate(self.oben); p.setPen(Qt.PenStyle.NoPen)          # zwei Hälften, hell und dunkel, wirken räumlich
+        for x, f in ((-13, "#ffb347"), (13, "#c96a00")):
+            p.setBrush(QColor(f)); p.drawPolygon(QPolygonF([QPointF(0, -28), QPointF(x, 18), QPointF(0, 9)]))
+        p.restore()
+
     def mousePressEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton and not self.t.isActive():
-            self.merk = (self.ui.jpeg, self.ui.bild_t); self.t.start(QApplication.doubleClickInterval() + 50)
+            self.merk = (self.ui.jpeg, self.ui.bild_t, self.ui.bild_d); self.t.start(QApplication.doubleClickInterval() + 50)
 
     def mouseDoubleClickEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton:
@@ -278,17 +345,19 @@ class UI(QWidget):
             c = json.loads((DATEN / "einstellungen.json").read_text("utf-8"))
         except (OSError, ValueError):
             c = {}
-        self.jpeg, self.neu, self.bild_t = None, None, 0
+        self.jpeg, self.neu, self.bild_t, self.bild_d, self.glatt = None, None, 0, 0, Glatt()   # bild_d: Drehung des gezeigten Bilds
         self.je_kamera = c.get("je_kamera", {n: {"dreh": c.get("dreh", 0)} for n in c.get("kameras", [])})
-        self.ton = c.get("ton", True)
+        self.ton, self.ausgleich = c.get("ton", True), c.get("ausgleich", False)
+        self.lage, self.ruhe = c.get("lage", False), None         # ruhe: Automatikfoto, nach dem Start immer aus
         self.net = Net(self, pl, c.get("led", 100), c.get("wahl"), c.get("kameras", []))
         v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(4)
         self.area = Bild(self); v.addWidget(self.area, 1)
         self.leiste = QWidget(); self.fotos = QHBoxLayout(self.leiste); self.fotos.setContentsMargins(6, 0, 6, 0)
         self.fotos.setAlignment(Qt.AlignmentFlag.AlignLeft); v.addWidget(self.leiste)
         self.bar = QWidget(); h = QHBoxLayout(self.bar); h.setContentsMargins(6, 0, 6, 0); v.addWidget(self.bar)
+        self.knoepfe = {}
         for x, f in (("Foto (Leertaste)", self.foto), ("Verzeichnis öffnen", self.verzeichnis), ("Drehen", self.drehen), ("Vollbild", self.vollbild)):
-            b = QPushButton(t(x)); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.clicked.connect(lambda _=False, f=f: f()); h.addWidget(b)
+            b = QPushButton(t(x)); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.clicked.connect(lambda _=False, f=f: f()); h.addWidget(b); self.knoepfe[x] = b
         self.combo = QComboBox(); self.combo.setFocusPolicy(Qt.FocusPolicy.NoFocus); self.liste()
         self.combo.activated.connect(self.wechseln); h.addWidget(self.combo)
         self.akku_lab = QLabel(t("Akku –")); h.addWidget(self.akku_lab)
@@ -315,8 +384,13 @@ class UI(QWidget):
         return self.je_kamera.setdefault(n or self.net.aktiv or "", {})
 
     @property
+    def dreh_name(self):
+        """Mit Drehungsausgleich gilt eine eigene Drehung von Hand, zusätzlich zum Sensor"""
+        return "dreh_ausgleich" if self.ausgleich else "dreh"
+
+    @property
     def dreh(self):
-        return self.von().get("dreh", 0)
+        return self.von().get(self.dreh_name, 0)
 
     def anzeige(self, n):
         """Vom Nutzer vergebener Name, sonst der WLAN-Name"""
@@ -342,7 +416,7 @@ class UI(QWidget):
 
     def neue_kamera(self, n):
         def ja():
-            self.net.bekannt.append(n); self.liste(); self.speichern()
+            self.net.bekannt.append(n); self.von(n).setdefault("dreh", 270); self.liste()    # Taster oben = Bild aufrecht; self.speichern()
         text = t("Hast du gerade deine Kamera eingeschaltet? Dann ist sie das. Den Namen musst du nicht kennen, er steht nicht auf dem Gerät.")
         dbm = self.net.pl.bt.staerke.get(n) if self.net.pl else None
         if dbm is not None:
@@ -361,6 +435,9 @@ class UI(QWidget):
             m.addAction(t("Kamera vergessen"), lambda: self.kamera_vergessen(n))
             m.addSeparator()
         a = m.addAction(t("Ton beim Foto")); a.setCheckable(True); a.setChecked(self.ton); a.toggled.connect(self.ton_schalten)
+        a = m.addAction(t("Drehungsausgleich (Lagesensor)")); a.setCheckable(True); a.setChecked(self.ausgleich); a.toggled.connect(self.ausgleich_schalten)
+        a = m.addAction(t("Lagezeiger")); a.setCheckable(True); a.setChecked(self.lage); a.toggled.connect(self.lage_schalten)
+        a = m.addAction(t("Automatikfoto, wenn das Bild 3 Sekunden ruhig ist")); a.setCheckable(True); a.setChecked(bool(self.ruhe)); a.toggled.connect(self.automatik)
         m.addSeparator(); m.addAction(t("Über NeedleCam …"), self.info)
 
     def info(self):
@@ -390,6 +467,16 @@ class UI(QWidget):
 
     def ton_schalten(self, an):
         self.ton = an; self.speichern()
+
+    def ausgleich_schalten(self, an):
+        self.ausgleich, self.glatt = an, Glatt(); self.speichern()
+
+    def lage_schalten(self, an):
+        self.lage = an; self.speichern()
+
+    def automatik(self, an):
+        self.ruhe = Ruhe() if an else None
+        self.knoepfe["Foto (Leertaste)"].setText(t("Foto (Automatik an)") if an else t("Foto (Leertaste)"))
 
     def frage_kabel(self):
         self.frage(t("WLAN für die Kamera benutzen?"), t("Dieser Rechner ist nur über WLAN verbunden. Solange das Kamerabild läuft, ist er nicht im Internet und nicht im Heimnetz. Danach wird das WLAN wieder verbunden."),
@@ -424,36 +511,44 @@ class UI(QWidget):
     def zeigen(self):
         j, self.neu = self.neu, None
         try:
-            q = qbild(Image.open(io.BytesIO(j)))
+            im = Image.open(io.BytesIO(j)); q = qbild(im)
         except (OSError, ValueError, SyntaxError) as e:
             log("Bild defekt:", e); return
         self.jpeg, self.bild_t = j, time.time()
-        self.area.img = q.transformed(QTransform().rotate(-self.dreh)) if self.dreh else q
+        w = lage = getattr(j, "winkel", None)
+        if w is not None:
+            lage = self.glatt.neu(w); w = lage if self.ausgleich else None
+        self.bild_d = self.dreh if w is None else self.dreh + lage
+        self.area.oben = lage - self.bild_d if self.lage and lage is not None else None
+        self.area.winkel = None if w is None else self.bild_d
+        self.area.img = q.transformed(QTransform().rotate(-self.dreh)) if w is None and self.dreh else q
         self.area.update()
+        if self.ruhe and self.ruhe.neu(im, self.bild_t):
+            self.foto()
 
     def speichern(self):
         DATEN.mkdir(parents=True, exist_ok=True)
         (DATEN / "einstellungen.json").write_text(json.dumps(
-            {"led": self.net.led, "wahl": self.net.wahl, "kameras": self.net.bekannt, "ton": self.ton, "je_kamera": self.je_kamera},
+            {"led": self.net.led, "wahl": self.net.wahl, "kameras": self.net.bekannt, "ton": self.ton, "ausgleich": self.ausgleich, "lage": self.lage, "je_kamera": self.je_kamera},
             ensure_ascii=False, indent=1), "utf-8")
 
     def drehen(self):
-        self.von()["dreh"] = (self.dreh + 270) % 360; self.speichern()
+        self.von()[self.dreh_name] = (self.dreh + 270) % 360; self.speichern()
 
     def licht(self, w):
         self.net.led, self.net.led_neu = w, True; self.speichern()
 
     def foto(self):
-        self.sichern(self.jpeg, self.bild_t)
+        self.sichern(self.jpeg, self.bild_t, self.bild_d)
 
-    def sichern(self, jpeg, zeit):
+    def sichern(self, jpeg, zeit, dreh):
         if not jpeg or time.time() - zeit > 3:
             self.lab.setText(t("Kein Livebild, kein Foto.")); return
         f = FOTOS / datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f.jpg")
         try:
             FOTOS.mkdir(parents=True, exist_ok=True)
-            if self.dreh:
-                Image.open(io.BytesIO(jpeg)).rotate(self.dreh, expand=True).save(f, quality=95)
+            if dreh % 360:
+                Image.open(io.BytesIO(jpeg)).rotate(dreh, Image.Resampling.BICUBIC, expand=True).save(f, quality=95)
             else:
                 f.write_bytes(jpeg)
         except OSError as e:

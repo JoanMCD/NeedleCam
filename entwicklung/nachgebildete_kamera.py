@@ -1,5 +1,5 @@
 """Spielt 20 Sekunden lang eine Kamera auf 127.0.0.1. Dazu: python needlecam.py --test 127.0.0.1"""
-import socket,io,time,select,random
+import socket,io,time,select,random,struct
 from PIL import Image,ImageDraw
 c=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);c.bind(("127.0.0.1",61500))
 v=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);v.bind(("127.0.0.1",61501))
@@ -13,6 +13,6 @@ while time.time()<end:
         im=Image.effect_noise((640,480),20).convert("RGB");ImageDraw.Draw(im).text((200,200),f"TEST {n}",fill="red",font_size=70)
         b=io.BytesIO();im.save(b,"JPEG",quality=40);b=b.getvalue();k=[b[i:i+1204] for i in range(0,len(b),1204)]
         o=list(range(len(k)));random.shuffle(o)
-        for i in o: v.sendto(bytes([n%256,i,len(k)])+bytes(21)+k[i],p)
+        for i in o: v.sendto(bytes([n%256,i,len(k)])+struct.pack("<f",-60)+bytes(17)+k[i],p)
         n+=1
 print("gesendet",n,"Kommandos",sorted(cmds))

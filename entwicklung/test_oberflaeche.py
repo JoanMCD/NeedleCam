@@ -29,6 +29,10 @@ QTest.mouseClick(u.area,LB); w(800); erw("Klick",n(),2)
 QTest.mouseClick(u.area,LB); QTest.mouseDClick(u.area,LB); w(900); erw("Doppelklick kein Foto",n(),2); erw("Vollbild",(u.isFullScreen(),u.leiste.isVisible(),u.bar.isVisible()),(True,False,False))
 QTest.keyClick(u,Qt.Key.Key_Space); erw("Foto im Vollbild",(n(),u.leiste.isVisible()),(3,False))
 QTest.keyClick(u,Qt.Key.Key_Escape); w(100); erw("Esc",(u.isFullScreen(),u.leiste.isVisible()),(False,True))
+u.ausgleich_schalten(True); w(600); erw("Ausgleich: Winkel", round(u.area.winkel) % 360, 300); k0=n(); u.foto(); a=o.fotos_neueste()[0]; erw("Ausgleich: Foto gedreht", (n()-k0, o.Image.open(a).size[1] > 700), (1, True)); a.unlink()
+u.drehen(); w(400); erw("Ausgleich: von Hand zusaetzlich", (round(u.area.winkel) % 360, u.von()["dreh"], u.von()["dreh_ausgleich"]), (210, 270, 270)); u.grab().save(TMP+"/ausgleich.png")
+u.lage_schalten(True); w(300); erw("Lagezeiger mit Ausgleich", round(u.area.oben) % 360, 90); u.grab().save(TMP+"/lage.png"); u.lage_schalten(False)
+u.ausgleich_schalten(False); w(400); erw("Ausgleich aus", (u.area.winkel, u.dreh), (None, 270))
 for _ in range(6): u.foto(); w(60)
 erw("Leiste",(n(),u.fotos.count()),(9,6)); w(300); u.grab().save(TMP+"/bild.png")
 sorted(o.FOTOS.glob("*.jpg"))[-1].unlink(); w(700)
@@ -52,7 +56,7 @@ f3=o.fotos_neueste()[0]; u.foto_umbenennen(f3); erw("Name schon da",(f3.exists()
 o.QFile=type("Q",(),{"moveToTrash":staticmethod(lambda p:(os.unlink(p),True)[1])}); k=n(); u.foto_loeschen(f2); erw("gelöscht",(f2.exists(),n()),(False,k-1)); L("    ",u.lab.text())
 # Kameras, Ton
 u.info(); w(150); m=[x for x in u.findChildren(QMessageBox) if x.isVisible()][-1]; k0=len(auf); m.grab().save(TMP+"/info.png"); erw("Info",(o.VERSION in m.text(),"nicht gewerbliche" in m.informativeText()),(True,True)); [b.click() for b in m.buttons() if b.text()=="Lizenz anzeigen"]; w(50); erw("Lizenz",str(auf[-1]).endswith("LICENSE.md") and auf[-1].exists(),True);
-u.menue_fuellen(); T0=[a.text() for a in u.menue.actions() if a.text()]; erw("Menü ☰",T0,["softish-abc123","Kamera benennen …","Kamera vergessen","Ton beim Foto","Über NeedleCam …"])
+u.menue_fuellen(); T0=[a.text() for a in u.menue.actions() if a.text()]; erw("Menü ☰",T0,["softish-abc123","Kamera benennen …","Kamera vergessen","Ton beim Foto","Drehungsausgleich (Lagesensor)","Lagezeiger","Automatikfoto, wenn das Bild 3 Sekunden ruhig ist","Über NeedleCam …"])
 o.QInputDialog.getText=staticmethod(lambda *a,**k:("Küche",True)); u.kamera_benennen("softish-abc123"); erw("benannt",(u.combo.itemText(1),u.combo.itemData(1)),("Küche","softish-abc123"))
 rufe=[]; P0=o.subprocess.Popen; o.subprocess.Popen=lambda a,**k:(rufe.append(a),type("X",(),{"wait":lambda s:0})())[1]; u.foto(); u.ton_schalten(False); u.foto(); erw("Ton nur wenn an",len(rufe),1); o.subprocess.Popen=P0
 u.net.aktiv="A"; u.drehen(); u.drehen(); u.net.aktiv="B"; erw("Drehung je Kamera",(u.dreh,u.von("A")["dreh"]),(0,180)); u.net.bekannt+=["A","B"]; u.net.aktiv=None

@@ -90,4 +90,22 @@ class Ad: local_name=None; rssi=-50; manufacturer_data={0x270f:bytes.fromhex("e7
 B=q.Bluetooth(print); B.treffer(Dv,Ad); erw("Bluetooth-Passwort",(B.wlan,B.staerke),({"softish-332211":"08e891112233"},{"softish-332211":-50}))
 import plattform_linux as l
 erw("nmcli",l.wlan_kameras("70:Heimnetz:AA\\:BB\\:CC\\:DD\\:EE\\:FF\n40:softish-332211:08\\:E8\\:91\\:11\\:22\\:33\n60:softish-665544:08\\:E8\\:91\\:44\\:55\\:66\n"),{"softish-665544":"08e891445566","softish-332211":"08e891112233"})
+import struct
+import needlecam as nc
+def kamerabild(w, a=nc.Assembler()): return a.add(bytes([1, 0, 1]) + struct.pack("<f", w) + bytes(17) + b"\xff\xd8bild\xff\xd9")
+erw("Lagewinkel", (kamerabild(-117.5).winkel, kamerabild(-117.5) == b"\xff\xd8bild\xff\xd9"), (242.5, True)); erw("Winkel unsinnig", [kamerabild(x).winkel for x in (float("nan"), float("inf"), 1e9)], [None] * 3)
+g = nc.Glatt(); g.neu(-268.0); [g.neu(89.0) for _ in range(30)]; erw("Winkel ueber den Umlauf", round(g.wert % 360) in (88, 89, 90), True)
+g = nc.Glatt(); g.neu(0.0); erw("einzelner Sprung", (g.neu(90.0), g.neu(0.0)), (0.0, 0.0)); [g.neu(90.0) for _ in range(4)]; erw("echter Sprung", g.wert, 90.0)
+def szene(x, hell=0):
+    im = nc.Image.new("RGB", (640, 480), (40 + hell,) * 3); im.paste((160 + hell,) * 3, (x, 100, x + 200, 380)); return im
+def ablauf(*teile):
+    r, z, fotos = nc.Ruhe(), 100.0, []
+    for dauer, bild in teile:
+        for i in range(int(dauer * 20)):
+            z += 0.05
+            if r.neu(bild(i), z): fotos.append(round(z - 100, 1))
+    return fotos
+ruhig, weg = (lambda i: szene(50)), (lambda i: szene(i * 7 % 400))
+erw("Automatik: ein Foto je Stillstand", len(ablauf((8, ruhig), (2, weg), (8, lambda i: szene(300)))), 2)
+erw("Automatik: Bewegung kein Foto", ablauf((8, weg)), []); erw("Automatik: Helligkeit egal", len(ablauf((8, lambda i: szene(50, i // 4)))), 1)
 print("Fehler:", FEHLER or "keine"); sys.exit(bool(FEHLER))

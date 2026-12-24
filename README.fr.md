@@ -30,6 +30,8 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 - Photo avec la barre d'espace ou un clic dans l'image en direct, son du déclencheur (désactivable), plein écran par double-clic
 - Bande des dernières photos, clic droit : pivoter, retourner, renommer, couper, copier, supprimer
 - Plusieurs caméras, chacune avec son nom et sa rotation d'image
+- Garder l'image droite grâce au capteur de position de la caméra (menu ☰, désactivé par défaut ; peu utile à la verticale vers le bas)
+- Photo automatique si l'image est stable 3 secondes, petite flèche indiquant le haut (les deux dans le menu ☰)
 - Réglage de la lumière et niveau de batterie
 - Français, anglais, allemand, espagnol, russe, polonais
 

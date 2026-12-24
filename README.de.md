@@ -30,6 +30,8 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 - Foto mit Leertaste oder Klick ins Livebild, Auslöseton (abschaltbar), Vollbild mit Doppelklick
 - Leiste mit den letzten Fotos, Rechtsklick: drehen, spiegeln, umbenennen, ausschneiden, kopieren, löschen
 - Mehrere Kameras, jede mit eigenem Namen und eigener Bilddrehung
+- Drehungsausgleich: hält das Bild mit dem Lagesensor der Kamera aufrecht (Menü ☰, ab Werk aus; senkrecht nach unten nicht sinnvoll)
+- Automatikfoto, wenn das Bild 3 Sekunden ruhig ist, kleiner Lagezeiger für „oben“ (beides im Menü ☰)
 - Lichtregler und Akkustand
 - Deutsch, Englisch, Spanisch, Französisch, Russisch, Polnisch
 

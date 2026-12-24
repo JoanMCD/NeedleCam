@@ -6,6 +6,9 @@ SPRACHEN = ("en", "es", "fr", "ru", "pl")
 TEXTE = {
     "Akku {} %": ("Battery {} %", "Batería {} %", "Batterie {} %", "Батарея {} %", "Bateria {} %"),
     "Akku –": ("Battery –", "Batería –", "Batterie –", "Батарея –", "Bateria –"),
+    "Automatikfoto, wenn das Bild 3 Sekunden ruhig ist": (
+        "Automatic photo when the image is still for 3 seconds", "Foto automática si la imagen está quieta 3 segundos", "Photo automatique si l'image est stable 3 secondes",
+        "Автофото, если изображение неподвижно 3 секунды", "Automatyczne zdjęcie, gdy obraz jest nieruchomy przez 3 sekundy"),
     "Automatisch": ("Automatic", "Automático", "Automatique", "Автоматически", "Automatycznie"),
     "Bilder/s": ("fps", "imágenes/s", "images/s", "кадр/с", "kl./s"),
     "Die Kamera wird über WLAN verbunden. Windows-Einstellungen öffnen, um es einzuschalten?": (
@@ -21,12 +24,17 @@ TEXTE = {
         "Этот компьютер подключён только по Wi-Fi. Пока идёт изображение с камеры, интернет и домашняя сеть недоступны. Затем Wi-Fi подключится снова.",
         "Ten komputer jest połączony tylko przez Wi-Fi. Podczas pracy kamery nie ma dostępu do internetu ani sieci domowej. Potem Wi-Fi połączy się ponownie."),
     "Drehen": ("Rotate", "Girar", "Pivoter", "Повернуть", "Obróć"),
+    "Drehungsausgleich (Lagesensor)": (
+        "Keep image upright (motion sensor)", "Mantener la imagen derecha (sensor de posición)", "Garder l'image droite (capteur de position)",
+        "Держать изображение ровно (датчик положения)", "Utrzymuj obraz w pionie (czujnik położenia)"),
     "Es fehlt etwas auf diesem System: {}": (
         "Something is missing on this system: {}", "Falta algo en este sistema: {}", "Il manque quelque chose sur ce système : {}",
         "В системе чего-то не хватает: {}", "W tym systemie czegoś brakuje: {}"),
     "Fehler: {}": ("Error: {}", "Error: {}", "Erreur : {}", "Ошибка: {}", "Błąd: {}"),
     "Foto nicht gespeichert: {}": (
         "Photo not saved: {}", "Foto no guardada: {}", "Photo non enregistrée : {}", "Фото не сохранено: {}", "Nie zapisano zdjęcia: {}"),
+    "Foto (Automatik an)": ("Photo (auto on)", "Foto (auto activado)", "Photo (auto activé)", "Фото (авто вкл.)", "Zdjęcie (auto wł.)"),
+    "Lagezeiger": ("Orientation arrow", "Flecha de orientación", "Flèche d'orientation", "Стрелка положения", "Strzałka położenia"),
     "Gespeichert: {}": ("Saved: {}", "Guardado: {}", "Enregistré : {}", "Сохранено: {}", "Zapisano: {}"),
     "Ja": ("Yes", "Sí", "Oui", "Да", "Tak"),
     "Kamera antwortet nicht mehr.": (

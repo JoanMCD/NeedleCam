@@ -20,6 +20,8 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python entwicklung/test_teile.py
 ```
 
 ## Erkenntnisse über die Kameras
+- Lagesensor: Kopfbytes 3 bis 6 jedes Bildpakets = Winkel in Grad (float32, little endian, gesehen -270 bis 442). Rohbild um -Winkel gedreht steht aufrecht (Qt rotate(-w), PIL rotate(+w)).
+  Gemessen am 24.12.2026 (Firmware 111 und 125, winkel_messen.py): Taster oben = -84 bis -93 Grad bei beiden, daher Startwert "dreh": 270. Neigung wird nicht übertragen: Kopfbytes 7 bis 23 sind lageunabhängige Füllmuster. Senkrecht nach unten springt der Winkel (bis 42 Grad je Bild).
 - Name endet auf die letzten drei Bytes der WLAN-Adresse in umgekehrter Reihenfolge. Passwort = WLAN-Adresse ohne Doppelpunkte.
 - Bluetooth-Herstellerdaten 0x270f: 6 Byte fest, danach die WLAN-Adresse.
 - Das WLAN startet erst, nachdem per Bluetooth der Wert 0099 gelesen wurde. Die gelesenen Werte wechseln, Bedeutung unbekannt.
@@ -30,7 +32,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python entwicklung/test_teile.py
 - Windows 11 ab 24H2 gibt die WLAN-Liste nur mit Standortfreigabe heraus. Fehler 0x80342002 = WLAN ausgeschaltet.
 - Keine Firmware-Befehle senden: Update-Weg vorhanden, aber kein Rettungsweg.
 
-## Stand 24.12.2026 (0.2.1)
+## Stand 24.12.2026 (0.3.0)
 - Linux: Bild mit echter Kamera OK, 6 Minuten ohne Abbruch.
 - Windows 11: Bild mit 0.1.0 OK. Ab 0.2.0 noch nicht bestätigt, vor allem Ton und Ausschneiden.
 - macOS: ungetestet.
