@@ -72,11 +72,16 @@ class Glatt:
 
 
 class Ruhe:
-    """Automatikfoto: meldet einmal, wenn das Bild DAUER Sekunden ruhig war. Danach erst wieder nach einer Bewegung."""
-    DAUER, TAKT, GRENZE = 3.0, 0.4, 6.0        # Grenze = mittlerer Helligkeitsunterschied, ruhige Hand liegt darunter
+    """Automatikfoto: meldet, wenn das Bild DAUER Sekunden ruhig war und das Motiv deutlich anders ist als beim letzten Mal.
+    Abstand = mittlerer Unterschied, geteilt durch den Kontrast. Gemessen: ruhige Hand meist unter 0.35, anderes Motiv über 0.5."""
+    DAUER, TAKT, RUHIG, ANDERS = 3.0, 0.4, 0.45, 0.5
 
     def __init__(self):
-        self.ref, self.seit, self.letzt, self.fertig, self.anders = None, 0, 0, False, 0
+        self.ref, self.foto, self.seit, self.letzt, self.fertig = None, None, 0, 0, False
+
+    @staticmethod
+    def abstand(a, b):
+        return ImageStat.Stat(ImageChops.difference(a, b)).mean[0] / max(8, ImageStat.Stat(a).stddev[0])
 
     def neu(self, im, zeit):
         if zeit - self.letzt < self.TAKT:
@@ -84,16 +89,13 @@ class Ruhe:
         if zeit - self.letzt > 2:              # Aussetzer: neu anfangen
             self.ref = None
         self.letzt = zeit; k = im.convert("L").resize((64, 48), Image.Resampling.BOX).filter(ImageFilter.GaussianBlur(1))
-        k = k.point([max(0, min(255, round(i + 128 - ImageStat.Stat(k).mean[0]))) for i in range(256)])     # Helligkeitsregelung stört nicht
-        if self.ref is None or ImageStat.Stat(ImageChops.difference(k, self.ref)).mean[0] > self.GRENZE:
-            self.anders += 1
-            if self.ref is None or not self.fertig or self.anders >= 2:       # nach dem Foto zählt ein einzelnes gestörtes Bild nicht
-                self.ref, self.seit, self.fertig, self.anders = k, zeit, False, 0
+        m = ImageStat.Stat(k).mean[0]          # Helligkeitsregelung der Kamera soll nicht stören
+        k = k.point([max(0, min(255, round(i + 128 - m))) for i in range(256)])
+        if self.ref is None or self.abstand(k, self.ref) > self.RUHIG:
+            self.ref, self.seit, self.fertig = k, zeit, False
+        if self.fertig or zeit - self.seit < self.DAUER or (self.foto and self.abstand(k, self.foto) < self.ANDERS):
             return False
-        self.anders = 0
-        if self.fertig or zeit - self.seit < self.DAUER:
-            return False
-        self.fertig = True; return True
+        self.foto, self.fertig = k, True; return True
 
 
 class Assembler:
@@ -295,7 +297,7 @@ def fotos_neueste():
 class Bild(QWidget):
     """Livebild. Einfacher Klick = Foto (Bild vom Moment des Klicks), Doppelklick = Vollbild."""
     def __init__(self, ui):
-        super().__init__(); self.ui, self.img, self.winkel, self.oben, self.blitz, self.merk = ui, None, None, None, False, None
+        super().__init__(); self.ui, self.img, self.winkel, self.taster, self.blitz, self.merk = ui, None, None, None, False, None
         self.setMinimumSize(320, 240)
         self.t = QTimer(self, singleShot=True); self.t.timeout.connect(lambda: ui.sichern(*self.merk))
 
@@ -312,16 +314,16 @@ class Bild(QWidget):
                 g = self.img.size().scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatio)
                 r = QRectF((self.width() - g.width()) / 2, (self.height() - g.height()) / 2, g.width(), g.height())
                 p.drawImage(r, self.img)
-            if self.oben is not None:
+            if self.taster is not None:
                 self.zeiger(p)
             if self.blitz:
                 pen = p.pen(); pen.setColor(QColor("white")); pen.setWidth(12); p.setPen(pen); p.drawRect(r)
 
     def zeiger(self, p):
-        """Kleiner Lagezeiger oben rechts: Der Pfeil zeigt, wo im Bild oben ist."""
+        """Kleiner Lagezeiger oben rechts: Der Pfeil zeigt, wohin der Taster der Kamera zeigt (von hinten gesehen)."""
         p.save(); p.setRenderHint(QPainter.RenderHint.Antialiasing); p.translate(self.width() - 46, 46)
         p.setPen(QColor(255, 255, 255, 160)); p.setBrush(QColor(0, 0, 0, 130)); p.drawEllipse(QPointF(0, 0), 34, 34)
-        p.rotate(self.oben); p.setPen(Qt.PenStyle.NoPen)          # zwei Hälften, hell und dunkel, wirken räumlich
+        p.rotate(self.taster); p.setPen(Qt.PenStyle.NoPen)          # zwei Hälften, hell und dunkel, wirken räumlich
         for x, f in ((-13, "#ffb347"), (13, "#c96a00")):
             p.setBrush(QColor(f)); p.drawPolygon(QPolygonF([QPointF(0, -28), QPointF(x, 18), QPointF(0, 9)]))
         p.restore()
@@ -436,7 +438,7 @@ class UI(QWidget):
             m.addSeparator()
         a = m.addAction(t("Ton beim Foto")); a.setCheckable(True); a.setChecked(self.ton); a.toggled.connect(self.ton_schalten)
         a = m.addAction(t("Drehungsausgleich (Lagesensor)")); a.setCheckable(True); a.setChecked(self.ausgleich); a.toggled.connect(self.ausgleich_schalten)
-        a = m.addAction(t("Lagezeiger")); a.setCheckable(True); a.setChecked(self.lage); a.toggled.connect(self.lage_schalten)
+        a = m.addAction(t("Lagezeiger (Stellung des Tasters)")); a.setCheckable(True); a.setChecked(self.lage); a.toggled.connect(self.lage_schalten)
         a = m.addAction(t("Automatikfoto, wenn das Bild 3 Sekunden ruhig ist")); a.setCheckable(True); a.setChecked(bool(self.ruhe)); a.toggled.connect(self.automatik)
         m.addSeparator(); m.addAction(t("Über NeedleCam …"), self.info)
 
@@ -519,7 +521,7 @@ class UI(QWidget):
         if w is not None:
             lage = self.glatt.neu(w); w = lage if self.ausgleich else None
         self.bild_d = self.dreh if w is None else self.dreh + lage
-        self.area.oben = lage - self.bild_d if self.lage and lage is not None else None
+        self.area.taster = -90 - lage if self.lage and lage is not None else None     # -90 Grad = Taster oben
         self.area.winkel = None if w is None else self.bild_d
         self.area.img = q.transformed(QTransform().rotate(-self.dreh)) if w is None and self.dreh else q
         self.area.update()

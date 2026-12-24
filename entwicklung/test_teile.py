@@ -106,6 +106,7 @@ def ablauf(*teile):
             if r.neu(bild(i), z): fotos.append(round(z - 100, 1))
     return fotos
 ruhig, weg = (lambda i: szene(50)), (lambda i: szene(i * 7 % 400))
-erw("Automatik: ein Foto je Stillstand", len(ablauf((8, ruhig), (2, weg), (8, lambda i: szene(300)))), 2)
+erw("Automatik: ein Foto je Motiv", len(ablauf((8, ruhig), (2, weg), (8, lambda i: szene(300)))), 2)
+erw("Automatik: gleiches Motiv nur einmal", len(ablauf((8, ruhig), (2, weg), (8, ruhig), (6, lambda i: szene(50 + i // 60 % 2 * 12)))), 1)
 erw("Automatik: Bewegung kein Foto", ablauf((8, weg)), []); erw("Automatik: Helligkeit egal", len(ablauf((8, lambda i: szene(50, i // 4)))), 1)
 print("Fehler:", FEHLER or "keine"); sys.exit(bool(FEHLER))

@@ -31,7 +31,7 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 - Pasek ostatnich zdjęć, prawy przycisk: obróć, odbij, zmień nazwę, wytnij, kopiuj, usuń
 - Kilka kamer, każda z własną nazwą i własnym obrotem obrazu
 - Utrzymywanie obrazu w pionie dzięki czujnikowi położenia kamery (menu ☰, domyślnie wyłączone; nieprzydatne przy patrzeniu pionowo w dół)
-- Automatyczne zdjęcie, gdy obraz jest nieruchomy przez 3 sekundy, mała strzałka wskazująca górę (oba w menu ☰)
+- Automatyczne zdjęcie, gdy obraz jest nieruchomy przez 3 sekundy, tylko dla nowego motywu; mała strzałka wskazująca położenie przycisku (oba w menu ☰)
 - Regulacja światła i stan baterii
 - Polski, angielski, niemiecki, hiszpański, francuski, rosyjski
 

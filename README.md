@@ -31,7 +31,7 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 - Strip with the latest photos, right-click to rotate, mirror, rename, cut, copy or delete
 - Several cameras, each with its own name and image rotation
 - Keep image upright: uses the camera's motion sensor (menu ☰, off by default; not useful when looking straight down)
-- Automatic photo when the image is still for 3 seconds, small arrow showing which way is up (both in menu ☰)
+- Automatic photo when the image is still for 3 seconds, only for a new subject; small arrow showing the button position (both in menu ☰)
 - Light control and battery level
 - English, German, Spanish, French, Russian, Polish
 

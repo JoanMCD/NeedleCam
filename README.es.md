@@ -31,7 +31,7 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 - Tira con las últimas fotos, clic derecho: girar, reflejar, cambiar nombre, cortar, copiar, eliminar
 - Varias cámaras, cada una con su nombre y su giro de imagen
 - Mantener la imagen derecha con el sensor de posición de la cámara (menú ☰, desactivado por defecto; no es útil mirando en vertical hacia abajo)
-- Foto automática si la imagen está quieta 3 segundos, pequeña flecha que indica dónde es arriba (ambas en el menú ☰)
+- Foto automática si la imagen está quieta 3 segundos, solo con un motivo nuevo; pequeña flecha que indica la posición del botón (ambas en el menú ☰)
 - Control de luz y nivel de batería
 - Español, inglés, alemán, francés, ruso, polaco
 

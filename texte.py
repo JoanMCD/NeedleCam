@@ -34,7 +34,9 @@ TEXTE = {
     "Foto nicht gespeichert: {}": (
         "Photo not saved: {}", "Foto no guardada: {}", "Photo non enregistrée : {}", "Фото не сохранено: {}", "Nie zapisano zdjęcia: {}"),
     "Foto (Automatik an)": ("Photo (auto on)", "Foto (auto activado)", "Photo (auto activé)", "Фото (авто вкл.)", "Zdjęcie (auto wł.)"),
-    "Lagezeiger": ("Orientation arrow", "Flecha de orientación", "Flèche d'orientation", "Стрелка положения", "Strzałka położenia"),
+    "Lagezeiger (Stellung des Tasters)": (
+        "Orientation arrow (button position)", "Flecha de orientación (posición del botón)", "Flèche d'orientation (position du bouton)",
+        "Стрелка положения (где кнопка)", "Strzałka położenia (gdzie jest przycisk)"),
     "Gespeichert: {}": ("Saved: {}", "Guardado: {}", "Enregistré : {}", "Сохранено: {}", "Zapisano: {}"),
     "Ja": ("Yes", "Sí", "Oui", "Да", "Tak"),
     "Kamera antwortet nicht mehr.": (
