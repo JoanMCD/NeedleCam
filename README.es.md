@@ -35,6 +35,25 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 - Control de luz y nivel de batería
 - Español, inglés, alemán, francés, ruso, polaco
 
+## Manejo
+| | |
+|---|---|
+| Barra espaciadora o clic en la imagen | Hacer una foto |
+| Doble clic, Esc | Pantalla completa sí, no |
+| Clic / clic derecho en una foto de la tira | Abrir / girar, reflejar, cambiar nombre, cortar, copiar, eliminar |
+| «Girar» | Gira la imagen 90°, se guarda para cada cámara |
+| ☰ Mantener la imagen derecha | La imagen sigue derecha al girar la cámara sobre su eje. Mirando en vertical hacia abajo el sensor no sabe dónde es arriba, allí es mejor desactivarlo. |
+| ☰ Flecha de orientación | Flecha arriba a la derecha: indica hacia dónde apunta el botón de la cámara |
+| ☰ Foto automática | Hace una foto si la imagen está quieta 3 segundos y solo repite con un motivo claramente distinto. Desactivada en cada inicio. |
+
+## La cámara
+- **Botón:** mantener pulsado unos 2 segundos para encender. Si el botón apunta hacia arriba, la imagen está derecha.
+- **Luz roja encendida:** cargando. **Luz parpadeante:** batería vacía.
+- **Se apaga sola** tras unos 2 minutos sin conexión con un programa.
+- Observado en nuestras dos cámaras, otros modelos pueden comportarse de otra forma.
+
+Todos los cambios: [CHANGELOG](CHANGELOG.md) (en inglés)
+
 ## Requisitos
 - **Windows** 10 (1903 o posterior) u 11, 64 bits, con [Python](https://www.python.org/downloads/windows/) 3.10+ incluido el lanzador `py`
 - **Linux** con NetworkManager, BlueZ, `iw` y Python 3.10+. Debian/Ubuntu/Mint: `sudo apt install python3-venv iw libxcb-cursor0`

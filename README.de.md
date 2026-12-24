@@ -35,6 +35,25 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 - Lichtregler und Akkustand
 - Deutsch, Englisch, Spanisch, Französisch, Russisch, Polnisch
 
+## Bedienung
+| | |
+|---|---|
+| Leertaste oder Klick ins Bild | Foto machen |
+| Doppelklick, Esc | Vollbild an, aus |
+| Klick / Rechtsklick auf ein Foto in der Leiste | Öffnen / drehen, spiegeln, umbenennen, ausschneiden, kopieren, löschen |
+| „Drehen“ | Dreht das Bild um 90°, je Kamera gespeichert |
+| ☰ Drehungsausgleich | Das Bild bleibt aufrecht, wenn du die Kamera rollst. Senkrecht nach unten kennt der Sensor kein „oben“, dort besser ausschalten. |
+| ☰ Lagezeiger | Pfeil oben rechts: zeigt, wohin der Taster der Kamera zeigt |
+| ☰ Automatikfoto | Macht ein Foto, wenn das Bild 3 Sekunden ruhig ist, danach erst wieder bei deutlich anderem Motiv. Nach jedem Start aus. |
+
+## Die Kamera
+- **Taster:** zum Einschalten etwa 2 Sekunden drücken. Zeigt der Taster nach oben, steht das Bild aufrecht.
+- **Rotes Licht leuchtet:** Akku lädt. **Licht blinkt:** Akku leer.
+- **Schaltet sich selbst aus** nach etwa 2 Minuten ohne Verbindung zu einem Programm.
+- So beobachtet an unseren zwei Kameras, andere Modelle können abweichen.
+
+Alle Änderungen: [CHANGELOG](CHANGELOG.md) (englisch)
+
 ## Voraussetzungen
 - **Windows** 10 (ab 1903) oder 11, 64 Bit, mit [Python](https://www.python.org/downloads/windows/) ab 3.10 samt Starter `py`
 - **Linux** mit NetworkManager, BlueZ, `iw` und Python ab 3.10. Debian/Ubuntu/Mint: `sudo apt install python3-venv iw libxcb-cursor0`

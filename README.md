@@ -35,6 +35,25 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 - Light control and battery level
 - English, German, Spanish, French, Russian, Polish
 
+## Controls
+| | |
+|---|---|
+| Space bar or click into the image | Take a photo |
+| Double click, Esc | Full screen on, off |
+| Click / right-click a photo in the strip | Open / rotate, mirror, rename, cut, copy, delete |
+| “Rotate” | Rotates the image by 90°, saved per camera |
+| ☰ Keep image upright | The image stays upright when you roll the camera. Looking straight down the sensor has no “up”, better turn it off there. |
+| ☰ Orientation arrow | Arrow at the top right: shows where the camera button points |
+| ☰ Automatic photo | Takes a photo when the image is still for 3 seconds, then only again for a clearly different subject. Off after every start. |
+
+## The camera
+- **Button:** hold for about 2 seconds to switch on. If the button points up, the image is upright.
+- **Red light on:** charging. **Light blinking:** battery empty.
+- **Switches itself off** after about 2 minutes without a connection to a program.
+- Seen with our two cameras, other models may behave differently.
+
+All changes: [CHANGELOG](CHANGELOG.md)
+
 ## Requirements
 - **Windows** 10 (1903 or later) or 11, 64 bit, with [Python](https://www.python.org/downloads/windows/) 3.10+ including the `py` launcher
 - **Linux** with NetworkManager, BlueZ, `iw` and Python 3.10+. Debian/Ubuntu/Mint: `sudo apt install python3-venv iw libxcb-cursor0`

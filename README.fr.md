@@ -35,6 +35,25 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 - Réglage de la lumière et niveau de batterie
 - Français, anglais, allemand, espagnol, russe, polonais
 
+## Utilisation
+| | |
+|---|---|
+| Barre d'espace ou clic dans l'image | Prendre une photo |
+| Double-clic, Échap | Plein écran, retour |
+| Clic / clic droit sur une photo de la bande | Ouvrir / pivoter, retourner, renommer, couper, copier, supprimer |
+| « Pivoter » | Pivote l'image de 90°, enregistré pour chaque caméra |
+| ☰ Garder l'image droite | L'image reste droite quand vous tournez la caméra sur son axe. À la verticale vers le bas, le capteur ne connaît pas le haut : mieux vaut le désactiver. |
+| ☰ Flèche d'orientation | Flèche en haut à droite : indique où pointe le bouton de la caméra |
+| ☰ Photo automatique | Prend une photo si l'image est stable 3 secondes, puis seulement pour un sujet nettement différent. Désactivée à chaque démarrage. |
+
+## La caméra
+- **Bouton :** appuyer environ 2 secondes pour allumer. Si le bouton est en haut, l'image est droite.
+- **Voyant rouge allumé :** en charge. **Voyant clignotant :** batterie vide.
+- **S'éteint seule** après environ 2 minutes sans connexion à un programme.
+- Observé sur nos deux caméras, d'autres modèles peuvent se comporter différemment.
+
+Toutes les modifications : [CHANGELOG](CHANGELOG.md) (en anglais)
+
 ## Prérequis
 - **Windows** 10 (1903 ou plus récent) ou 11, 64 bits, avec [Python](https://www.python.org/downloads/windows/) 3.10+ et le lanceur `py`
 - **Linux** avec NetworkManager, BlueZ, `iw` et Python 3.10+. Debian/Ubuntu/Mint : `sudo apt install python3-venv iw libxcb-cursor0`

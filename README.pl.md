@@ -35,6 +35,25 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 - Regulacja światła i stan baterii
 - Polski, angielski, niemiecki, hiszpański, francuski, rosyjski
 
+## Obsługa
+| | |
+|---|---|
+| Spacja lub kliknięcie w obraz | Zrobienie zdjęcia |
+| Podwójne kliknięcie, Esc | Pełny ekran, wyjście |
+| Kliknięcie / prawy przycisk na zdjęciu w pasku | Otwórz / obróć, odbij, zmień nazwę, wytnij, kopiuj, usuń |
+| „Obróć” | Obraca obraz o 90°, zapisywane dla każdej kamery |
+| ☰ Utrzymuj obraz w pionie | Obraz pozostaje prosty przy obracaniu kamery wokół osi. Przy patrzeniu pionowo w dół czujnik nie wie, gdzie jest góra, wtedy lepiej wyłączyć. |
+| ☰ Strzałka położenia | Strzałka w prawym górnym rogu: pokazuje, w którą stronę skierowany jest przycisk kamery |
+| ☰ Automatyczne zdjęcie | Robi zdjęcie, gdy obraz jest nieruchomy przez 3 sekundy, potem dopiero przy wyraźnie innym motywie. Po każdym uruchomieniu wyłączone. |
+
+## Kamera
+- **Przycisk:** przytrzymaj około 2 sekund, aby włączyć. Gdy przycisk jest u góry, obraz stoi prosto.
+- **Świeci czerwone światło:** ładowanie. **Światło miga:** bateria rozładowana.
+- **Wyłącza się sama** po około 2 minutach bez połączenia z programem.
+- Tak zachowują się nasze dwie kamery, inne modele mogą działać inaczej.
+
+Wszystkie zmiany: [CHANGELOG](CHANGELOG.md) (po angielsku)
+
 ## Wymagania
 - **Windows** 10 (od 1903) lub 11, 64 bity, z [Pythonem](https://www.python.org/downloads/windows/) 3.10+ i programem `py`
 - **Linux** z NetworkManagerem, BlueZ, `iw` i Pythonem 3.10+. Debian/Ubuntu/Mint: `sudo apt install python3-venv iw libxcb-cursor0`
