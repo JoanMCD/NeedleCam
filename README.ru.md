@@ -6,7 +6,7 @@
 
 Программа просмотра для недорогих игольчатых Wi-Fi камер под Windows и Linux (macOS — экспериментально). Предназначена для осмотра электроники: пайка, разъёмы, места под компонентами. Без телефона, без приложения, без облака.
 
-**[⬇ Скачать NeedleCam (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – распаковать и запустить, как описано ниже
+**[⬇ Скачать NeedleCam: Windows (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam-Windows.zip)** · **[Linux, macOS (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – распаковать и запустить, как описано ниже
 
 ## Для чего это нужно
 | Читать мелкую маркировку на компонентах | Искать перемычки припоя между выводами микросхем | Заглядывать под компоненты |

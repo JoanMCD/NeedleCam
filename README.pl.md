@@ -6,7 +6,7 @@
 
 Podgląd z niedrogich igłowych kamer Wi-Fi dla Windows i Linuksa (macOS eksperymentalnie), przeznaczony do inspekcji elektroniki: luty, złącza, miejsca pod elementami. Bez telefonu, bez aplikacji, bez chmury.
 
-**[⬇ Pobierz NeedleCam (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – rozpakować i uruchomić, jak opisano niżej
+**[⬇ Pobierz NeedleCam: Windows (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam-Windows.zip)** · **[Linux, macOS (ZIP)](https://github.com/JoanMCD/NeedleCam/releases/latest/download/NeedleCam.zip)** – rozpakować i uruchomić, jak opisano niżej
 
 ## Do czego to służy
 | Odczytywanie drobnych oznaczeń na elementach | Szukanie zwarć lutowniczych między nóżkami układów | Zaglądanie pod elementy |
