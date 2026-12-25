@@ -141,12 +141,12 @@ TEXTE = {
         "Signal : faible, elle est plus loin. Elle appartient peut-être à quelqu'un d'autre.",
         "Сигнал: слабый, она далеко. Возможно, это чужая камера.",
         "Sygnał: słaby, jest dalej. Może należeć do kogoś innego."),
-    "Bei Ja wird sie verbunden und gemerkt. Im Menü ☰ kannst du ihr einen Namen geben oder sie wieder vergessen.": (
-        "If yes, it is connected and remembered. In the ☰ menu you can name it or forget it again.",
-        "Si respondes que sí, se conecta y se recuerda. En el menú ☰ puedes ponerle nombre u olvidarla.",
-        "Si oui, elle est connectée et mémorisée. Le menu ☰ permet de la nommer ou de l'oublier.",
-        "Если да, она будет подключена и запомнена. В меню ☰ её можно назвать или забыть.",
-        "Jeśli tak, zostanie połączona i zapamiętana. W menu ☰ można nadać jej nazwę lub ją zapomnieć."),
+    "Bei Ja wird sie verbunden und gemerkt. Unter ☰ Einstellungen kannst du ihr einen Namen geben oder sie wieder vergessen.": (
+        "If yes, it is connected and remembered. Under ☰ Settings you can name it or forget it again.",
+        "Si respondes que sí, se conecta y se recuerda. En ☰ Ajustes puedes ponerle nombre u olvidarla.",
+        "Si oui, elle est connectée et mémorisée. ☰ Paramètres permet de la nommer ou de l'oublier.",
+        "Если да, она будет подключена и запомнена. В ☰ «Настройки» её можно назвать или забыть.",
+        "Jeśli tak, zostanie połączona i zapamiętana. W ☰ Ustawienia można nadać jej nazwę lub ją zapomnieć."),
     "Kamera benennen …": (
         "Name camera …",
         "Poner nombre a la cámara …",
@@ -285,6 +285,90 @@ TEXTE = {
         "Afficher la licence",
         "Показать лицензию",
         "Pokaż licencję"),
+    "Einstellungen …": (
+        "Settings …",
+        "Ajustes …",
+        "Paramètres …",
+        "Настройки …",
+        "Ustawienia …"),
+    "Schließen": (
+        "Close",
+        "Cerrar",
+        "Fermer",
+        "Закрыть",
+        "Zamknij"),
+    "Bild und Foto": (
+        "Image and photo",
+        "Imagen y foto",
+        "Image et photo",
+        "Изображение и фото",
+        "Obraz i zdjęcia"),
+    "Meine Kameras": (
+        "My cameras",
+        "Mis cámaras",
+        "Mes caméras",
+        "Мои камеры",
+        "Moje kamery"),
+    "Kamera aus": (
+        "Camera off",
+        "Apagar cámara",
+        "Éteindre caméra",
+        "Выкл. камеру",
+        "Wyłącz kamerę"),
+    "Verbinden": (
+        "Connect",
+        "Conectar",
+        "Connecter",
+        "Подключить",
+        "Połącz"),
+    "nie": (
+        "never",
+        "nunca",
+        "jamais",
+        "никогда",
+        "nigdy"),
+    "nach {} Minuten": (
+        "after {} minutes",
+        "tras {} minutos",
+        "après {} minutes",
+        "через {} мин.",
+        "po {} min"),
+    "Kamera ausschalten, wenn sie still liegt": (
+        "Switch camera off when it lies still",
+        "Apagar la cámara si no se mueve",
+        "Éteindre la caméra si elle ne bouge pas",
+        "Выключать камеру, если она неподвижна",
+        "Wyłącz kamerę, gdy leży nieruchomo"),
+    "Trennt die Kamera. Sie schaltet sich dann in etwa 2 Minuten selbst aus.": (
+        "Disconnects the camera. It then switches itself off in about 2 minutes.",
+        "Desconecta la cámara. Después se apaga sola en unos 2 minutos.",
+        "Déconnecte la caméra. Elle s'éteint ensuite seule après environ 2 minutes.",
+        "Отключает связь с камерой. Затем она сама выключится примерно через 2 минуты.",
+        "Rozłącza kamerę. Potem wyłączy się sama po około 2 minutach."),
+    "Getrennt. Die Kamera schaltet sich in etwa 2 Minuten selbst aus. Weiter geht es mit „Verbinden“.": (
+        "Disconnected. The camera switches itself off in about 2 minutes. Click “Connect” to continue.",
+        "Desconectada. La cámara se apaga sola en unos 2 minutos. Para continuar, pulsa «Conectar».",
+        "Déconnectée. La caméra s'éteint seule dans environ 2 minutes. Pour continuer, cliquez sur « Connecter ».",
+        "Связь отключена. Камера сама выключится примерно через 2 минуты. Чтобы продолжить, нажмите «Подключить».",
+        "Rozłączono. Kamera wyłączy się sama po około 2 minutach. Aby kontynuować, kliknij „Połącz”."),
+    "Die Kamera lag {} Minuten still.": (
+        "The camera lay still for {} minutes.",
+        "La cámara estuvo {} minutos sin moverse.",
+        "La caméra est restée immobile {} minutes.",
+        "Камера не двигалась {} мин.",
+        "Kamera leżała nieruchomo {} min."),
+    "Die Kamera liegt still und wird gleich getrennt. Zum Weitermachen kurz bewegen.": (
+        "The camera is lying still and will be disconnected soon. Move it briefly to continue.",
+        "La cámara no se mueve y se desconectará enseguida. Muévela un poco para continuar.",
+        "La caméra ne bouge pas et va être déconnectée. Bougez-la un peu pour continuer.",
+        "Камера неподвижна и скоро будет отключена. Чтобы продолжить, слегка подвигайте её.",
+        "Kamera leży nieruchomo i zaraz zostanie rozłączona. Porusz nią, aby kontynuować."),
+    "Der Lagesensor erkennt, ob die Kamera bewegt wird. Fotos, Licht und Drehen zählen auch als Benutzung. In einer Halterung besser „nie“ wählen.": (
+        "The motion sensor detects whether the camera is moved. Photos, light and rotating also count as use. If the camera is in a holder, better choose “never”.",
+        "El sensor de posición detecta si la cámara se mueve. Las fotos, la luz y el giro también cuentan como uso. Si está en un soporte, mejor elige «nunca».",
+        "Le capteur de position détecte si la caméra bouge. Photos, lumière et rotation comptent aussi comme utilisation. Sur un support, choisissez plutôt « jamais ».",
+        "Датчик положения определяет, двигается ли камера. Фото, свет и поворот тоже считаются использованием. Если камера в держателе, лучше выбрать «никогда».",
+        "Czujnik położenia wykrywa, czy kamera się porusza. Zdjęcia, światło i obracanie też liczą się jako użycie. W uchwycie lepiej wybrać „nigdy”."),
 }
 
 

@@ -18,7 +18,7 @@ Visionneuse pour caméras aiguille Wi-Fi bon marché sous Windows et Linux (macO
 
 ![NeedleCam](bilder/fr.png)
 
-<img src="bilder/fr_neu.png" width="420" alt="">
+<img src="bilder/fr_neu.png" width="420" alt=""> <img src="bilder/fr_einstellungen.png" width="380" alt="">
 
 ## Caméras compatibles
 Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish-xxxxxx`. Elles sont généralement vendues comme caméras auriculaires avec l'appli « EarVision ». Testé avec deux caméras (firmware 111 et 125). Le même matériel sous un autre nom devrait être reconnu, mais cela n'a pas été testé.
@@ -32,6 +32,7 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 - Plusieurs caméras, chacune avec son nom et sa rotation d'image
 - Garder l'image droite grâce au capteur de position de la caméra (menu ☰, désactivé par défaut ; peu utile à la verticale vers le bas)
 - Photo automatique si l'image est stable 3 secondes, seulement pour un nouveau sujet ; petite flèche indiquant la position du bouton (les deux dans le menu ☰)
+- Éteindre la caméra depuis le programme, et sur demande automatiquement si elle ne bouge pas
 - Réglage de la lumière et niveau de batterie
 - Français, anglais, allemand, espagnol, russe, polonais
 
@@ -42,8 +43,10 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 | Double-clic, Échap | Plein écran, retour |
 | Clic / clic droit sur une photo de la bande | Ouvrir / pivoter, retourner, renommer, couper, copier, supprimer |
 | « Pivoter » | Pivote l'image de 90°, enregistré pour chaque caméra |
-| ☰ Garder l'image droite | L'image reste droite quand vous tournez la caméra sur son axe. À la verticale vers le bas, le capteur ne connaît pas le haut : mieux vaut le désactiver. |
-| ☰ Flèche d'orientation | Flèche en haut à droite : indique où pointe le bouton de la caméra |
+| « Éteindre caméra » / « Connecter » | Déconnecte la caméra, qui s'éteint seule après environ 2 minutes. Le programme ne se reconnecte qu'après un clic sur « Connecter ». |
+| ☰ Paramètres: Garder l'image droite | L'image reste droite quand vous tournez la caméra sur son axe. À la verticale vers le bas, le capteur ne connaît pas le haut : mieux vaut le désactiver. |
+| ☰ Paramètres: Flèche d'orientation | Flèche en haut à droite : indique où pointe le bouton de la caméra |
+| ☰ Paramètres: Éteindre si immobile | Déconnecte la caméra après 2 à 30 minutes sans mouvement (capteur de position). Désactivé par défaut. Peu fiable à la verticale vers le bas, car la valeur du capteur y saute. |
 | ☰ Photo automatique | Prend une photo si l'image est stable 3 secondes, puis seulement pour un sujet nettement différent. Désactivée à chaque démarrage. |
 
 ## La caméra

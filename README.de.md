@@ -18,7 +18,7 @@ Viewer für günstige WLAN-Nadelkameras unter Windows und Linux (macOS experimen
 
 ![NeedleCam](bilder/de.png)
 
-<img src="bilder/de_neu.png" width="420" alt="">
+<img src="bilder/de_neu.png" width="420" alt=""> <img src="bilder/de_einstellungen.png" width="380" alt="">
 
 ## Unterstützte Kameras
 WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt. Verkauft werden sie meist als Ohrkamera mit der App „EarVision“. Getestet mit zwei Kameras (Firmware 111 und 125). Baugleiche Geräte mit anderem Namen sollten erkannt werden, das ist ungetestet.
@@ -32,6 +32,7 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 - Mehrere Kameras, jede mit eigenem Namen und eigener Bilddrehung
 - Drehungsausgleich: hält das Bild mit dem Lagesensor der Kamera aufrecht (Menü ☰, ab Werk aus; senkrecht nach unten nicht sinnvoll)
 - Automatikfoto, wenn das Bild 3 Sekunden ruhig ist, nur bei neuem Motiv; kleiner Lagezeiger für die Stellung des Tasters (beides im Menü ☰)
+- Kamera aus dem Programm ausschalten, auf Wunsch auch automatisch, wenn sie still liegt
 - Lichtregler und Akkustand
 - Deutsch, Englisch, Spanisch, Französisch, Russisch, Polnisch
 
@@ -42,8 +43,10 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 | Doppelklick, Esc | Vollbild an, aus |
 | Klick / Rechtsklick auf ein Foto in der Leiste | Öffnen / drehen, spiegeln, umbenennen, ausschneiden, kopieren, löschen |
 | „Drehen“ | Dreht das Bild um 90°, je Kamera gespeichert |
-| ☰ Drehungsausgleich | Das Bild bleibt aufrecht, wenn du die Kamera rollst. Senkrecht nach unten kennt der Sensor kein „oben“, dort besser ausschalten. |
-| ☰ Lagezeiger | Pfeil oben rechts: zeigt, wohin der Taster der Kamera zeigt |
+| „Kamera aus“ / „Verbinden“ | Trennt die Kamera, sie schaltet sich dann in etwa 2 Minuten selbst aus. Das Programm verbindet erst wieder nach Klick auf „Verbinden“. |
+| ☰ Einstellungen: Drehungsausgleich | Das Bild bleibt aufrecht, wenn du die Kamera rollst. Senkrecht nach unten kennt der Sensor kein „oben“, dort besser ausschalten. |
+| ☰ Einstellungen: Lagezeiger | Pfeil oben rechts: zeigt, wohin der Taster der Kamera zeigt |
+| ☰ Einstellungen: Ausschalten bei Stillstand | Trennt die Kamera nach 2 bis 30 Minuten ohne Bewegung (Lagesensor). Ab Werk aus. Senkrecht nach unten nicht zuverlässig, weil der Sensorwert dort springt. |
 | ☰ Automatikfoto | Macht ein Foto, wenn das Bild 3 Sekunden ruhig ist, danach erst wieder bei deutlich anderem Motiv. Nach jedem Start aus. |
 
 ## Die Kamera

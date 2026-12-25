@@ -11,8 +11,8 @@ import datetime, io, json, os, pathlib, random, select, shutil, signal, socket, 
 from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 from PySide6.QtCore import QFileSystemWatcher, QFile, QLocale, QLockFile, QMimeData, QPointF, QRectF, QSize, QStandardPaths, Qt, QTimer, QUrl, Signal, qVersion
 from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImage, QKeySequence, QPainter, QPixmap, QPolygonF, QShortcut, QTransform
-from PySide6.QtWidgets import (QApplication, QComboBox, QHBoxLayout, QInputDialog, QLabel, QMenu, QMessageBox, QPushButton, QSlider, QToolButton,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QGroupBox, QHBoxLayout, QInputDialog, QLabel, QListWidget,
+                               QMenu, QMessageBox, QPushButton, QSlider, QToolButton, QVBoxLayout, QWidget)
 
 from plattform import KeineOrtung, WlanAus
 from texte import uebersetzer
@@ -27,7 +27,7 @@ DATEN = pathlib.Path(QStandardPaths.writableLocation(QStandardPaths.StandardLoca
 FOTOS = pathlib.Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.PicturesLocation)) / NAME
 LOG, LOG_MAX = ORDNER / "log.txt", 200_000      # Byte, danach fällt die ältere Hälfte weg
 logsperre = threading.Lock()
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 uebersetzt = uebersetzer((QLocale.system().uiLanguages() or ["en"])[0][:2])     # Sprache des Systems
 
 
@@ -100,6 +100,31 @@ class Ruhe:
         self.foto, self.fertig = k, True; return True
 
 
+class Still:
+    """Wie lange liegt die Kamera schon still? Nur nach Lagesensor. Gemessen: liegend unter 2 Grad Schwankung.
+    Einzelne Ausreißer zählen nicht. Ohne Sensorwert gilt sie als bewegt."""
+    GRAD, FOLGE = 4, 3
+
+    def __init__(self):
+        self.ref, self.anders, self.seit = None, 0, time.time()
+
+    def bewegt(self):
+        self.ref, self.anders, self.seit = None, 0, time.time()
+
+    def neu(self, w):
+        if w is None:
+            self.bewegt()
+        elif self.ref is None:
+            self.ref = w
+        else:
+            self.anders = self.anders + 1 if abs((w - self.ref + 180) % 360 - 180) > self.GRAD else 0
+            if self.anders >= self.FOLGE:
+                self.bewegt(); self.ref = w
+
+    def dauer(self):
+        return time.time() - self.seit
+
+
 class Assembler:
     """24-Byte-Kopf: [0] Bildnummer, [1] Teil, [2] Anzahl Teile, [3-6] Lagewinkel (float32, Grad); danach JPEG-Daten."""
     def __init__(self):
@@ -133,9 +158,12 @@ class Net(threading.Thread):
         self.ui, self.pl, self.led, self.led_neu, self.wahl, self.bekannt = ui, pl, led, True, wahl, bekannt
         self.fremd, self.aktiv, self.local, self.ohne_kabel = set(), None, "", None   # ohne_kabel None = nicht gefragt
         self.stop, self.frames, self.geweckt, self.ortung = threading.Event(), 0, 0, False; self.weckname = None; self.aus = False; self.ohne_wlan = 0
+        self.pause, self.still, self.aus_nach = None, Still(), 0    # pause: Text, warum getrennt ist; aus_nach: Minuten Stillstand, 0 = nie
 
     def run(self):
         while not self.stop.is_set():
+            if self.pause:                     # nicht suchen und nicht verbinden, sonst bleibt die Kamera an
+                self.stop.wait(0.2); continue
             try:
                 if TEST or self.verbinden():
                     self.stream()
@@ -149,6 +177,10 @@ class Net(threading.Thread):
             self.stop.wait(1)
         if self.pl:
             self.pl.bt.suchen(False); self.pl.bt.zu()
+
+    def trennen(self, grund=""):
+        """Kamera loslassen. Einen Ausschaltbefehl kennt sie nicht, ohne Verbindung geht sie nach etwa 2 Minuten selbst aus."""
+        self.pause = (grund + " " + t("Getrennt. Die Kamera schaltet sich in etwa 2 Minuten selbst aus. Weiter geht es mit „Verbinden“.")).strip()
 
     def waehlen(self, namen):
         """Passende Kamera aus den sichtbaren; neue werden dem Nutzer gemeldet."""
@@ -225,7 +257,7 @@ class Net(threading.Thread):
     def stream(self):
         ctl, vid = self.sock(40000), self.sock(41000)
         asm = Assembler(); letzt = time.time(); n_ctl = n_vid = 0; fps_t, fps_n, info = time.time(), 0, {}
-        self.led_neu = True
+        self.led_neu = True; self.still = Still()
 
         def send(s, d, p):
             try:
@@ -233,9 +265,12 @@ class Net(threading.Thread):
             except OSError as e:
                 log("send:", e)
         self.ui.s_status.emit(t("Verbunden, warte auf Bild …"))
+        self.ui.s_an.emit(True)
         try:
-            while not self.stop.is_set():
-                jetzt = time.time()
+            while not self.stop.is_set() and not self.pause:
+                jetzt = time.time(); rest = self.aus_nach * 60 - self.still.dauer() if self.aus_nach else 999
+                if rest <= 0:
+                    self.trennen(t("Die Kamera lag {} Minuten still.", self.aus_nach)); break
                 if self.aktiv and (self.wahl not in (None, self.aktiv) or self.aktiv not in self.bekannt):
                     log("wechsle zu", self.wahl or "automatisch"); break
                 if jetzt >= n_ctl:
@@ -268,17 +303,19 @@ class Net(threading.Thread):
                     if j:
                         if not self.frames:
                             log("erstes Bild", len(j), "Byte")
-                        self.frames += 1; fps_n += 1; self.ui.bild(j)
+                        self.frames += 1; fps_n += 1; self.still.neu(j.winkel); self.ui.bild(j)
                 if jetzt - fps_t >= 2:
-                    if fps_n:
+                    if rest < 30:
+                        self.ui.s_status.emit(t("Die Kamera liegt still und wird gleich getrennt. Zum Weitermachen kurz bewegen."))
+                    elif fps_n:
                         self.ui.s_status.emit(f"{self.ui.anzeige(self.aktiv or info.get('ssid', ''))}   {fps_n / (jetzt - fps_t):.0f} " + t("Bilder/s"))
                     fps_t, fps_n = jetzt, 0
                 if jetzt - letzt > 8:
                     log("kein Bild mehr"); self.ui.s_status.emit(t("Kamera antwortet nicht mehr.")); break
             for _ in range(2):
-                send(vid, b"\x20\x02", 61501)
+                send(ctl, b"\x10\x03\x00\x00", 61500); send(vid, b"\x20\x02", 61501)      # Licht aus, Video aus
         finally:
-            ctl.close(); vid.close(); self.ui.s_akku.emit(None, False)
+            ctl.close(); vid.close(); self.ui.s_akku.emit(None, False); self.ui.s_an.emit(False)
 
 
 def qbild(im):
@@ -341,7 +378,7 @@ class Bild(QWidget):
 
 class UI(QWidget):
     s_status, s_neu, s_kabel, s_ortung, s_bild = Signal(str), Signal(str), Signal(), Signal(), Signal()
-    s_akku, s_aus = Signal(object, bool), Signal()
+    s_akku, s_aus, s_an = Signal(object, bool), Signal(), Signal(bool)
 
     def __init__(self, pl):
         super().__init__(); self.setWindowTitle(NAME); self.resize(960, 760)
@@ -354,6 +391,7 @@ class UI(QWidget):
         self.ton, self.ausgleich = c.get("ton", True), c.get("ausgleich", False)
         self.lage, self.ruhe = c.get("lage", False), None         # ruhe: Automatikfoto, nach dem Start immer aus
         self.net = Net(self, pl, c.get("led", 100), c.get("wahl"), c.get("kameras", []))
+        self.net.aus_nach = c.get("aus_nach", 0)
         v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(4)
         self.area = Bild(self); v.addWidget(self.area, 1)
         self.leiste = QWidget(); self.fotos = QHBoxLayout(self.leiste); self.fotos.setContentsMargins(6, 0, 6, 0)
@@ -364,6 +402,8 @@ class UI(QWidget):
             b = QPushButton(t(x)); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.clicked.connect(lambda _=False, f=f: f()); h.addWidget(b); self.knoepfe[x] = b
         self.combo = QComboBox(); self.combo.setFocusPolicy(Qt.FocusPolicy.NoFocus); self.liste()
         self.combo.activated.connect(self.wechseln); h.addWidget(self.combo)
+        b = self.an_aus = QPushButton(t("Kamera aus")); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.setEnabled(False)
+        b.setToolTip(t("Trennt die Kamera. Sie schaltet sich dann in etwa 2 Minuten selbst aus.")); b.clicked.connect(lambda: self.schalten()); h.addWidget(b)
         self.akku_lab = QLabel(t("Akku –")); h.addWidget(self.akku_lab)
         h.addWidget(QLabel(t("Licht")))
         s = self.regler = QSlider(Qt.Orientation.Horizontal); s.setFocusPolicy(Qt.FocusPolicy.NoFocus); s.setRange(0, 100)
@@ -376,7 +416,7 @@ class UI(QWidget):
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.isFullScreen() and self.vollbild())
         self.s_status.connect(self.zeige_status); self.letzter = ""; self.s_neu.connect(self.neue_kamera); self.s_bild.connect(self.zeigen)
         self.s_kabel.connect(self.frage_kabel); self.s_ortung.connect(self.frage_ortung)
-        self.s_akku.connect(self.akku); self.s_aus.connect(self.frage_wlan)
+        self.s_akku.connect(self.akku); self.s_aus.connect(self.frage_wlan); self.s_an.connect(self.verbunden)
         FOTOS.mkdir(parents=True, exist_ok=True)
         self.laden = QTimer(self, singleShot=True, interval=300); self.laden.timeout.connect(self.fotos_zeigen)
         self.wache = QFileSystemWatcher([str(FOTOS)], self); self.wache.directoryChanged.connect(lambda _: self.laden.start())
@@ -411,6 +451,22 @@ class UI(QWidget):
 
     def wechseln(self, _):
         self.net.wahl = self.combo.currentData(); self.speichern()
+        if self.net.pause:                     # Kamera gewählt = wieder verbinden
+            self.schalten()
+
+    def schalten(self):
+        """Knopf „Kamera aus“ / „Verbinden“"""
+        if self.net.pause:
+            self.net.pause = None; self.an_aus.setText(t("Kamera aus")); self.an_aus.setEnabled(False)
+        else:
+            self.an_aus.setEnabled(False); self.net.trennen()
+
+    def verbunden(self, an):
+        """Verbindung zur Kamera steht (an) oder ist zu Ende"""
+        pause = not an and self.net.pause
+        self.an_aus.setText(t("Verbinden") if pause else t("Kamera aus")); self.an_aus.setEnabled(bool(an or pause))
+        if pause:
+            self.neu = self.area.img = self.area.taster = None; self.area.update(); self.zeige_status(pause)
 
     def frage(self, titel, text, ja):
         m = QMessageBox(QMessageBox.Icon.Question, NAME, titel, parent=self); m.setInformativeText(text)
@@ -420,29 +476,57 @@ class UI(QWidget):
 
     def neue_kamera(self, n):
         def ja():
-            self.net.bekannt.append(n); self.von(n).setdefault("dreh", 270); self.liste()    # Taster oben = Bild aufrecht; self.speichern()
+            self.net.bekannt.append(n); self.von(n).setdefault("dreh", 270); self.liste(); self.speichern()    # 270: Taster oben = Bild aufrecht
         text = t("Hast du gerade deine Kamera eingeschaltet? Dann ist sie das. Den Namen musst du nicht kennen, er steht nicht auf dem Gerät.")
         dbm = self.net.pl.bt.staerke.get(n) if self.net.pl else None
         if dbm is not None:
             text += "\n\n" + (t("Signal: stark, sie liegt ganz in der Nähe.") if dbm > -60 else t("Signal: mittel.") if dbm > -80 else
                                t("Signal: schwach, sie ist weiter weg. Vielleicht gehört sie jemand anderem."))
-        text += "\n\n" + t("Bei Ja wird sie verbunden und gemerkt. Im Menü ☰ kannst du ihr einen Namen geben oder sie wieder vergessen.")
+        text += "\n\n" + t("Bei Ja wird sie verbunden und gemerkt. Unter ☰ Einstellungen kannst du ihr einen Namen geben oder sie wieder vergessen.")
         self.frage(t("Neue Kamera gefunden: {}", n), text, ja)
 
     def menue_fuellen(self):
-        """Menü ☰: gilt für die gewählte, sonst die verbundene, sonst die einzige Kamera"""
-        m, net = self.menue, self.net; m.clear()
-        n = net.wahl or net.aktiv or (net.bekannt[0] if len(net.bekannt) == 1 else None)
-        if n in net.bekannt:
-            m.addSection(self.anzeige(n))
-            m.addAction(t("Kamera benennen …"), lambda: self.kamera_benennen(n))
-            m.addAction(t("Kamera vergessen"), lambda: self.kamera_vergessen(n))
-            m.addSeparator()
-        a = m.addAction(t("Ton beim Foto")); a.setCheckable(True); a.setChecked(self.ton); a.toggled.connect(self.ton_schalten)
-        a = m.addAction(t("Drehungsausgleich (Lagesensor)")); a.setCheckable(True); a.setChecked(self.ausgleich); a.toggled.connect(self.ausgleich_schalten)
-        a = m.addAction(t("Lagezeiger (Stellung des Tasters)")); a.setCheckable(True); a.setChecked(self.lage); a.toggled.connect(self.lage_schalten)
+        m = self.menue; m.clear()
         a = m.addAction(t("Automatikfoto, wenn das Bild 3 Sekunden ruhig ist")); a.setCheckable(True); a.setChecked(bool(self.ruhe)); a.toggled.connect(self.automatik)
+        m.addAction(t("Einstellungen …"), self.einstellungen)
         m.addSeparator(); m.addAction(t("Über NeedleCam …"), self.info)
+
+    def einstellungen(self):
+        """Alle Einstellungen auf einer Seite. Sie gelten sofort, es gibt kein Übernehmen."""
+        d = QDialog(self); d.setWindowTitle(t("Einstellungen …").rstrip(" …")); d.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose); v = QVBoxLayout(d)
+
+        def gruppe(titel):
+            g = QGroupBox(titel); v.addWidget(g); return QVBoxLayout(g)
+
+        def haken(wo, text, an, f):
+            c = QCheckBox(text); c.setChecked(an); c.toggled.connect(f); wo.addWidget(c)
+        g = gruppe(t("Bild und Foto"))
+        haken(g, t("Drehungsausgleich (Lagesensor)"), self.ausgleich, self.ausgleich_schalten)
+        haken(g, t("Lagezeiger (Stellung des Tasters)"), self.lage, self.lage_schalten)
+        haken(g, t("Ton beim Foto"), self.ton, self.ton_schalten)
+        g = gruppe(t("Kamera ausschalten, wenn sie still liegt")); c = QComboBox(); g.addWidget(c)
+        for m in sorted({0, 2, 3, 5, 10, 15, 30, self.net.aus_nach}):
+            c.addItem(t("nach {} Minuten", m) if m else t("nie"), m)
+        c.setCurrentIndex(c.findData(self.net.aus_nach)); c.activated.connect(lambda _: self.aus_nach_setzen(c.currentData()))
+        x = QLabel(t("Der Lagesensor erkennt, ob die Kamera bewegt wird. Fotos, Licht und Drehen zählen auch als Benutzung. In einer Halterung besser „nie“ wählen.")); x.setWordWrap(True); g.addWidget(x)
+        g = gruppe(t("Meine Kameras")); li = QListWidget(); li.setMaximumHeight(110); g.addWidget(li); z = QHBoxLayout(); g.addLayout(z); kn = []
+
+        def fuellen():
+            li.clear()
+            for n in self.net.bekannt:
+                li.addItem(self.anzeige(n) + (f"  ({n})" if self.anzeige(n) != n else "")); li.item(li.count() - 1).setData(Qt.ItemDataRole.UserRole, n)
+            li.setCurrentRow(0)
+            for b in kn:
+                b.setEnabled(li.count() > 0)
+        for text, f in ((t("Kamera benennen …"), self.kamera_benennen), (t("Kamera vergessen"), self.kamera_vergessen)):
+            b = QPushButton(text); b.setAutoDefault(False); z.addWidget(b); kn.append(b)
+            b.clicked.connect(lambda _=False, f=f: li.currentItem() and (f(li.currentItem().data(Qt.ItemDataRole.UserRole)), fuellen()))
+        fuellen()
+        k = QDialogButtonBox(); k.addButton(t("Schließen"), QDialogButtonBox.ButtonRole.RejectRole); k.rejected.connect(d.close); v.addWidget(k)
+        d.setMinimumWidth(460); d.open()
+
+    def aus_nach_setzen(self, minuten):
+        self.net.still.bewegt(); self.net.aus_nach = minuten; self.speichern()
 
     def info(self):
         """Info-Dialog mit Version und Lizenz"""
@@ -533,19 +617,23 @@ class UI(QWidget):
     def speichern(self):
         DATEN.mkdir(parents=True, exist_ok=True)
         (DATEN / "einstellungen.json").write_text(json.dumps(
-            {"led": self.net.led, "wahl": self.net.wahl, "kameras": self.net.bekannt, "ton": self.ton, "ausgleich": self.ausgleich, "lage": self.lage, "je_kamera": self.je_kamera},
+            {"led": self.net.led, "wahl": self.net.wahl, "kameras": self.net.bekannt, "ton": self.ton, "ausgleich": self.ausgleich, "lage": self.lage,
+             "aus_nach": self.net.aus_nach, "je_kamera": self.je_kamera},
             ensure_ascii=False, indent=1), "utf-8")
 
     def drehen(self):
+        self.net.still.bewegt()
         self.von()[self.dreh_name] = (self.dreh + 270) % 360; self.speichern()
 
     def licht(self, w):
+        self.net.still.bewegt()
         self.net.led, self.net.led_neu = w, True; self.speichern()
 
     def foto(self):
         self.sichern(self.jpeg, self.bild_t, self.bild_d)
 
     def sichern(self, jpeg, zeit, dreh):
+        self.net.still.bewegt()
         if not jpeg or time.time() - zeit > 3:
             self.lab.setText(t("Kein Livebild, kein Foto.")); return
         f = FOTOS / datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f.jpg")

@@ -18,7 +18,7 @@ Podgląd z niedrogich igłowych kamer Wi-Fi dla Windows i Linuksa (macOS ekspery
 
 ![NeedleCam](bilder/pl.png)
 
-<img src="bilder/pl_neu.png" width="420" alt="">
+<img src="bilder/pl_neu.png" width="420" alt=""> <img src="bilder/pl_einstellungen.png" width="380" alt="">
 
 ## Obsługiwane kamery
 Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-xxxxxx`. Zwykle są sprzedawane jako kamery do uszu z aplikacją „EarVision”. Sprawdzono z dwiema kamerami (firmware 111 i 125). Ten sam sprzęt pod inną nazwą powinien zostać rozpoznany, ale tego nie sprawdzono.
@@ -32,6 +32,7 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 - Kilka kamer, każda z własną nazwą i własnym obrotem obrazu
 - Utrzymywanie obrazu w pionie dzięki czujnikowi położenia kamery (menu ☰, domyślnie wyłączone; nieprzydatne przy patrzeniu pionowo w dół)
 - Automatyczne zdjęcie, gdy obraz jest nieruchomy przez 3 sekundy, tylko dla nowego motywu; mała strzałka wskazująca położenie przycisku (oba w menu ☰)
+- Wyłączanie kamery z programu, na życzenie także automatycznie, gdy leży nieruchomo
 - Regulacja światła i stan baterii
 - Polski, angielski, niemiecki, hiszpański, francuski, rosyjski
 
@@ -42,8 +43,10 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 | Podwójne kliknięcie, Esc | Pełny ekran, wyjście |
 | Kliknięcie / prawy przycisk na zdjęciu w pasku | Otwórz / obróć, odbij, zmień nazwę, wytnij, kopiuj, usuń |
 | „Obróć” | Obraca obraz o 90°, zapisywane dla każdej kamery |
-| ☰ Utrzymuj obraz w pionie | Obraz pozostaje prosty przy obracaniu kamery wokół osi. Przy patrzeniu pionowo w dół czujnik nie wie, gdzie jest góra, wtedy lepiej wyłączyć. |
-| ☰ Strzałka położenia | Strzałka w prawym górnym rogu: pokazuje, w którą stronę skierowany jest przycisk kamery |
+| „Wyłącz kamerę” / „Połącz” | Rozłącza kamerę, która potem sama wyłącza się po około 2 minutach. Program połączy się ponownie dopiero po kliknięciu „Połącz”. |
+| ☰ Ustawienia: Utrzymuj obraz w pionie | Obraz pozostaje prosty przy obracaniu kamery wokół osi. Przy patrzeniu pionowo w dół czujnik nie wie, gdzie jest góra, wtedy lepiej wyłączyć. |
+| ☰ Ustawienia: Strzałka położenia | Strzałka w prawym górnym rogu: pokazuje, w którą stronę skierowany jest przycisk kamery |
+| ☰ Ustawienia: Wyłącz, gdy leży nieruchomo | Rozłącza kamerę po 2 do 30 minutach bez ruchu (czujnik położenia). Domyślnie wyłączone. Przy patrzeniu pionowo w dół zawodne, bo wartość czujnika tam skacze. |
 | ☰ Automatyczne zdjęcie | Robi zdjęcie, gdy obraz jest nieruchomy przez 3 sekundy, potem dopiero przy wyraźnie innym motywie. Po każdym uruchomieniu wyłączone. |
 
 ## Kamera

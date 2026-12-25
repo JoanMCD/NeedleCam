@@ -41,6 +41,7 @@ erw("Format",o.Image.open(sorted(o.FOTOS.glob("*.jpg"))[0]).size,(480,640))
 u.fotos.itemAt(0).widget().click(); u.verzeichnis(); erw("öffnen",len(auf),2)
 u.neue_kamera("softish-abc123"); w(100); m=u.findChild(QMessageBox); [b.click() for b in m.buttons() if b.text()=="Ja"]; w(100)
 erw("neue Kamera",(u.net.bekannt,u.combo.count()),(["softish-abc123"],2))
+erw("neue Kamera gleich gespeichert",o.json.loads((o.DATEN/"einstellungen.json").read_text())["kameras"],["softish-abc123"])
 u.regler.setValue(40); u.drehen(); w(400); c=o.json.loads((o.DATEN/"einstellungen.json").read_text()); erw("gespeichert",(c["led"],c["kameras"],c["je_kamera"][""]["dreh"]),(40,["softish-abc123"],180))
 # Kontextmenü
 import time as _t
@@ -56,7 +57,19 @@ f3=o.fotos_neueste()[0]; u.foto_umbenennen(f3); erw("Name schon da",(f3.exists()
 o.QFile=type("Q",(),{"moveToTrash":staticmethod(lambda p:(os.unlink(p),True)[1])}); k=n(); u.foto_loeschen(f2); erw("gelöscht",(f2.exists(),n()),(False,k-1)); L("    ",u.lab.text())
 # Kameras, Ton
 u.info(); w(150); m=[x for x in u.findChildren(QMessageBox) if x.isVisible()][-1]; k0=len(auf); m.grab().save(TMP+"/info.png"); erw("Info",(o.VERSION in m.text(),"nicht gewerbliche" in m.informativeText()),(True,True)); [b.click() for b in m.buttons() if b.text()=="Lizenz anzeigen"]; w(50); erw("Lizenz",str(auf[-1]).endswith("LICENSE.md") and auf[-1].exists(),True);
-u.menue_fuellen(); T0=[a.text() for a in u.menue.actions() if a.text()]; erw("Menü ☰",T0,["softish-abc123","Kamera benennen …","Kamera vergessen","Ton beim Foto","Drehungsausgleich (Lagesensor)","Lagezeiger (Stellung des Tasters)","Automatikfoto, wenn das Bild 3 Sekunden ruhig ist","Über NeedleCam …"])
+u.menue_fuellen(); T0=[a.text() for a in u.menue.actions() if a.text()]; erw("Menü ☰",T0,["Automatikfoto, wenn das Bild 3 Sekunden ruhig ist","Einstellungen …","Über NeedleCam …"])
+# Einstellungen
+u.einstellungen(); w(150); D=[x for x in u.findChildren(o.QDialog) if x.isVisible() and not isinstance(x,QMessageBox)][-1]; D.grab().save(TMP+"/einstellungen.png")
+H={x.text():x for x in D.findChildren(o.QCheckBox)}; erw("Seite: Haken",[(k,x.isChecked()) for k,x in H.items()],[("Drehungsausgleich (Lagesensor)",False),("Lagezeiger (Stellung des Tasters)",False),("Ton beim Foto",True)])
+H["Lagezeiger (Stellung des Tasters)"].click(); C=D.findChild(o.QComboBox); C.setCurrentIndex(3); C.activated.emit(3); c=o.json.loads((o.DATEN/"einstellungen.json").read_text()); erw("Seite: gespeichert",(c["lage"],c["aus_nach"],C.currentText()),(True,5,"nach 5 Minuten")); H["Lagezeiger (Stellung des Tasters)"].click()
+B={x.text():x for x in D.findChildren(o.QPushButton)}; o.QInputDialog.getText=staticmethod(lambda *a,**k:("Labor",True)); B["Kamera benennen …"].click(); LI=D.findChild(o.QListWidget); erw("Seite: benannt",LI.item(0).text(),"Labor  (softish-abc123)")
+B["Schließen"].click(); w(50)
+# Kamera aus und verbinden
+erw("Knopf an",(u.an_aus.text(),u.an_aus.isEnabled()),("Kamera aus",True)); u.an_aus.click(); w(500); fr=u.net.frames; w(700)
+erw("getrennt",(u.net.frames==fr,u.an_aus.text(),u.an_aus.isEnabled(),u.area.img,"2 Minuten" in u.lab.text(),u.akku_lab.text()),(True,"Verbinden",True,None,True,"Akku –"))
+u.an_aus.click(); w(2200); erw("wieder verbunden",(u.net.frames>fr,u.an_aus.text(),u.an_aus.isEnabled(),u.area.img is not None),(True,"Kamera aus",True,True))
+u.net.still.seit-=4*60+45; w(2300); erw("Vorwarnung","gleich getrennt" in u.lab.text(),True); u.foto(); w(2300); erw("Foto hält sie an",(u.net.pause,"Bilder/s" in u.lab.text()),(None,True))
+u.net.still.seit-=5*60; w(700); erw("Stillstand trennt",(u.an_aus.text(),"5 Minuten still" in u.lab.text()),("Verbinden",True)); u.combo.setCurrentIndex(0); u.wechseln(0); w(1500); erw("Auswahl verbindet",u.an_aus.text(),"Kamera aus"); u.net.aus_nach=0
 o.QInputDialog.getText=staticmethod(lambda *a,**k:("Küche",True)); u.kamera_benennen("softish-abc123"); erw("benannt",(u.combo.itemText(1),u.combo.itemData(1)),("Küche","softish-abc123"))
 rufe=[]; P0=o.subprocess.Popen; o.subprocess.Popen=lambda a,**k:(rufe.append(a),type("X",(),{"wait":lambda s:0})())[1]; u.foto(); u.ton_schalten(False); u.foto(); erw("Ton nur wenn an",len(rufe),1); o.subprocess.Popen=P0
 u.net.aktiv="A"; u.drehen(); u.drehen(); u.net.aktiv="B"; erw("Drehung je Kamera",(u.dreh,u.von("A")["dreh"]),(0,180)); u.net.bekannt+=["A","B"]; u.net.aktiv=None

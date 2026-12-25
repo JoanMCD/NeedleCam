@@ -112,4 +112,8 @@ def mit_winkel(w):
     r = nc.Ruhe(); return sum(r.neu(szene(50 + i % 2 * 90), 100 + i * 0.5, w(i)) for i in range(20))
 erw("Automatik: Sensor entscheidet mit", (mit_winkel(lambda i: 5.0), mit_winkel(lambda i: i * 15.0)), (1, 0))
 erw("Automatik: Bewegung kein Foto", ablauf((8, weg)), []); erw("Automatik: Helligkeit egal", len(ablauf((8, lambda i: szene(50, i // 4)))), 1)
+def still(w):
+    s = nc.Still(); s.seit -= 100; [s.neu(w(i)) for i in range(200)]; return s.dauer() > 90
+erw("Stillstand: liegt, in der Hand, Ausreißer, Umlauf, kein Sensor", [still(f) for f in (
+    lambda i: 90 + i % 3 - 1.0, lambda i: i * 0.2, lambda i: 200.0 if i % 20 == 5 else 90.0, lambda i: (359.5 + i % 2) % 360, lambda i: None)], [True, False, True, True, False])
 print("Fehler:", FEHLER or "keine"); sys.exit(bool(FEHLER))

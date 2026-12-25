@@ -18,7 +18,7 @@ Visor para cámaras de aguja Wi-Fi económicas en Windows y Linux (macOS experim
 
 ![NeedleCam](bilder/es.png)
 
-<img src="bilder/es_neu.png" width="420" alt="">
+<img src="bilder/es_neu.png" width="420" alt=""> <img src="bilder/es_einstellungen.png" width="380" alt="">
 
 ## Cámaras compatibles
 Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`. Suelen venderse como cámaras para el oído con la app «EarVision». Probado con dos cámaras (firmware 111 y 125). El mismo hardware con otro nombre debería reconocerse, pero no se ha probado.
@@ -32,6 +32,7 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 - Varias cámaras, cada una con su nombre y su giro de imagen
 - Mantener la imagen derecha con el sensor de posición de la cámara (menú ☰, desactivado por defecto; no es útil mirando en vertical hacia abajo)
 - Foto automática si la imagen está quieta 3 segundos, solo con un motivo nuevo; pequeña flecha que indica la posición del botón (ambas en el menú ☰)
+- Apagar la cámara desde el programa, si se desea también automáticamente cuando no se mueve
 - Control de luz y nivel de batería
 - Español, inglés, alemán, francés, ruso, polaco
 
@@ -42,8 +43,10 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 | Doble clic, Esc | Pantalla completa sí, no |
 | Clic / clic derecho en una foto de la tira | Abrir / girar, reflejar, cambiar nombre, cortar, copiar, eliminar |
 | «Girar» | Gira la imagen 90°, se guarda para cada cámara |
-| ☰ Mantener la imagen derecha | La imagen sigue derecha al girar la cámara sobre su eje. Mirando en vertical hacia abajo el sensor no sabe dónde es arriba, allí es mejor desactivarlo. |
-| ☰ Flecha de orientación | Flecha arriba a la derecha: indica hacia dónde apunta el botón de la cámara |
+| «Apagar cámara» / «Conectar» | Desconecta la cámara, que se apaga sola en unos 2 minutos. El programa no vuelve a conectar hasta pulsar «Conectar». |
+| ☰ Ajustes: Mantener la imagen derecha | La imagen sigue derecha al girar la cámara sobre su eje. Mirando en vertical hacia abajo el sensor no sabe dónde es arriba, allí es mejor desactivarlo. |
+| ☰ Ajustes: Flecha de orientación | Flecha arriba a la derecha: indica hacia dónde apunta el botón de la cámara |
+| ☰ Ajustes: Apagar si no se mueve | Desconecta la cámara tras 2 a 30 minutos sin movimiento (sensor de posición). Desactivado por defecto. Mirando en vertical hacia abajo no es fiable, porque el valor del sensor salta. |
 | ☰ Foto automática | Hace una foto si la imagen está quieta 3 segundos y solo repite con un motivo claramente distinto. Desactivada en cada inicio. |
 
 ## La cámara

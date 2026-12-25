@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-25)
+- New: button "Camera off". It turns off the light and disconnects, the camera then switches itself off after about 2 minutes. "Connect" connects again.
+- New: optional automatic switch-off when the camera has not been moved for 2 to 30 minutes (motion sensor)
+- New: settings page (menu ☰) for image, photo, switch-off and cameras
+- Fixed: a newly confirmed camera was not saved until another setting was changed
+
+Tested with a simulated camera on Linux. Not yet tested with a real camera.
+
 ## 0.3.0 (2026-12-24)
 - New: keep the image upright using the camera's motion sensor. Photos are saved the same way.
 - New: orientation arrow, shows where the camera button points

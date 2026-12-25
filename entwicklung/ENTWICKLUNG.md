@@ -27,13 +27,16 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python entwicklung/test_teile.py
 - Das WLAN startet erst, nachdem per Bluetooth der Wert 0099 gelesen wurde. Die gelesenen Werte wechseln, Bedeutung unbekannt.
 - **Nur ein Gerät gleichzeitig.** Ist der Platz belegt, lehnt die Kamera mit Statuscode 17 ab, unter Windows Grund 0x38002. Auch nach einem Funkabriss kann der alte Platz noch eine Weile belegt sein: Kamera aus- und einschalten. Wer ihn belegt, zeigt `wer_funkt.py`.
 - Ohne Stream schaltet sie sich nach etwa 2 Minuten ab.
+- Einen Ausschaltbefehl gibt es nicht (weder in der App noch im bekannten Protokoll). "Kamera aus" trennt deshalb nur. `Net.pause` verhindert, dass das Programm sie gleich wieder weckt.
+- Stillstand (`Still`): Winkel in Ruhe unter 2 Grad Schwankung, Grenze 4 Grad. Senkrecht nach unten springt der Winkel und gilt als Bewegung.
 - Der Taster lässt sich nicht als Foto-Auslöser nutzen, beim Drücken kommt kein Signal.
 - BlueZ findet den Bluetooth-Dienst nicht, daher unter Linux der direkte Weg. Schlägt der Aufbau mit ENOSYS fehl, ist meist der Funk schwach.
 - Windows 11 ab 24H2 gibt die WLAN-Liste nur mit Standortfreigabe heraus. Fehler 0x80342002 = WLAN ausgeschaltet.
 - Keine Firmware-Befehle senden: Update-Weg vorhanden, aber kein Rettungsweg.
 
-## Stand 24.12.2026 (0.3.0)
+## Stand 25.12.2026 (0.4.0)
+- 0.4.0 nur mit nachgebildeter Kamera geprüft.
 - Linux: Bild mit echter Kamera OK, 6 Minuten ohne Abbruch.
-- Windows 11: Bild mit 0.1.0 OK. Ab 0.2.0 noch nicht bestätigt, vor allem Ton und Ausschneiden.
+- Windows 11: Bild mit 0.1.0 und 0.2.0 OK. Danach noch nicht gestartet, Ton und Ausschneiden nicht bestätigt.
 - macOS: ungetestet.
 - Übersetzungen es, fr, ru, pl: von niemandem gegengelesen, der die Sprache spricht.

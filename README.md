@@ -18,7 +18,7 @@ Viewer for cheap Wi-Fi needle cameras on Windows and Linux (macOS experimental),
 
 ![NeedleCam](bilder/en.png)
 
-<img src="bilder/en_neu.png" width="420" alt="">
+<img src="bilder/en_neu.png" width="420" alt=""> <img src="bilder/en_einstellungen.png" width="380" alt="">
 
 ## Supported cameras
 Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-xxxxxx`. They are usually sold as ear cameras (otoscopes) with the app "EarVision". Tested with two cameras (firmware 111 and 125). Identical hardware under another name should be recognized, but this is untested.
@@ -32,6 +32,7 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 - Several cameras, each with its own name and image rotation
 - Keep image upright: uses the camera's motion sensor (menu ☰, off by default; not useful when looking straight down)
 - Automatic photo when the image is still for 3 seconds, only for a new subject; small arrow showing the button position (both in menu ☰)
+- Switch the camera off from the program, on request also automatically when it lies still
 - Light control and battery level
 - English, German, Spanish, French, Russian, Polish
 
@@ -42,8 +43,10 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 | Double click, Esc | Full screen on, off |
 | Click / right-click a photo in the strip | Open / rotate, mirror, rename, cut, copy, delete |
 | “Rotate” | Rotates the image by 90°, saved per camera |
-| ☰ Keep image upright | The image stays upright when you roll the camera. Looking straight down the sensor has no “up”, better turn it off there. |
-| ☰ Orientation arrow | Arrow at the top right: shows where the camera button points |
+| “Camera off” / “Connect” | Disconnects the camera, it then switches itself off in about 2 minutes. The program does not reconnect until you click “Connect”. |
+| ☰ Settings: Keep image upright | The image stays upright when you roll the camera. Looking straight down the sensor has no “up”, better turn it off there. |
+| ☰ Settings: Orientation arrow | Arrow at the top right: shows where the camera button points |
+| ☰ Settings: Switch off when still | Disconnects the camera after 2 to 30 minutes without movement (motion sensor). Off by default. Does not work reliably looking straight down, because the sensor value jumps there. |
 | ☰ Automatic photo | Takes a photo when the image is still for 3 seconds, then only again for a clearly different subject. Off after every start. |
 
 ## The camera
