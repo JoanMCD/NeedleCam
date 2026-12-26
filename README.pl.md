@@ -41,9 +41,9 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 |---|---|
 | Spacja lub kliknięcie w obraz | Zrobienie zdjęcia |
 | Podwójne kliknięcie, Esc | Pełny ekran, wyjście |
-| Kliknięcie / prawy przycisk na zdjęciu w pasku | Otwórz / obróć, odbij, zmień nazwę, wytnij, kopiuj, usuń |
+| Kliknięcie / prawy przycisk na zdjęciu w pasku | Pokaż w dużym widoku do poruszenia kamerą, zrobienia zdjęcia, kliknięcia lub Esc / otwórz, obróć, odbij, zmień nazwę, wytnij, kopiuj, usuń |
 | „Obróć” | Obraca obraz o 90°, zapisywane dla każdej kamery |
-| „Wyłącz kamerę” / „Połącz” | Rozłącza kamerę, która potem sama wyłącza się po około 2 minutach. Program połączy się ponownie dopiero po kliknięciu „Połącz”. |
+| „Wyłącz kamerę” / „Połącz” | Rozłącza kamerę, która potem sama wyłącza się po około 3 minutach. Program ponownie szuka kamery po kliknięciu „Połącz” lub samoczynnie po 3,5 minuty. |
 | ☰ Ustawienia: Utrzymuj obraz w pionie | Obraz pozostaje prosty przy obracaniu kamery wokół osi. Przy patrzeniu pionowo w dół czujnik nie wie, gdzie jest góra, wtedy lepiej wyłączyć. |
 | ☰ Ustawienia: Strzałka położenia | Strzałka w prawym górnym rogu: pokazuje, w którą stronę skierowany jest przycisk kamery |
 | ☰ Ustawienia: Wyłącz, gdy leży nieruchomo | Rozłącza kamerę po 2 do 30 minutach bez ruchu (czujnik położenia). Domyślnie wyłączone. Przy patrzeniu pionowo w dół zawodne, bo wartość czujnika tam skacze. |
@@ -51,7 +51,7 @@ Kamery Wi-Fi z układem **Taixin TXW810**, których sieć nazywa się `softish-x
 
 ## Kamera
 - **Przycisk:** przytrzymaj około 2 sekund, aby włączyć. Gdy przycisk jest u góry, obraz stoi prosto.
-- **Wyłącza się sama** po około 2 minutach bez połączenia z programem.
+- **Wyłącza się sama** po około 3 minutach bez połączenia z programem.
 - Tak zachowują się nasze dwie kamery, inne modele mogą działać inaczej.
 
 | Światło | Znaczenie |

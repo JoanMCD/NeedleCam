@@ -41,9 +41,9 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 |---|---|
 | Leertaste oder Klick ins Bild | Foto machen |
 | Doppelklick, Esc | Vollbild an, aus |
-| Klick / Rechtsklick auf ein Foto in der Leiste | Öffnen / drehen, spiegeln, umbenennen, ausschneiden, kopieren, löschen |
+| Klick / Rechtsklick auf ein Foto in der Leiste | Groß zeigen, bis du die Kamera bewegst, ein Foto machst, klickst oder Esc drückst / öffnen, drehen, spiegeln, umbenennen, ausschneiden, kopieren, löschen |
 | „Drehen“ | Dreht das Bild um 90°, je Kamera gespeichert |
-| „Kamera aus“ / „Verbinden“ | Trennt die Kamera, sie schaltet sich dann in etwa 2 Minuten selbst aus. Das Programm verbindet erst wieder nach Klick auf „Verbinden“. |
+| „Kamera aus“ / „Verbinden“ | Trennt die Kamera, sie schaltet sich dann in etwa 3 Minuten selbst aus. Das Programm verbindet erst wieder nach Klick auf „Verbinden“ oder nach 3,5 Minuten, sobald du die Kamera einschaltest. |
 | ☰ Einstellungen: Drehungsausgleich | Das Bild bleibt aufrecht, wenn du die Kamera rollst. Senkrecht nach unten kennt der Sensor kein „oben“, dort besser ausschalten. |
 | ☰ Einstellungen: Lagezeiger | Pfeil oben rechts: zeigt, wohin der Taster der Kamera zeigt |
 | ☰ Einstellungen: Ausschalten bei Stillstand | Trennt die Kamera nach 2 bis 30 Minuten ohne Bewegung (Lagesensor). Ab Werk aus. Senkrecht nach unten nicht zuverlässig, weil der Sensorwert dort springt. |
@@ -51,7 +51,7 @@ WLAN-Kameras mit dem Chip **Taixin TXW810**, deren Netz `softish-xxxxxx` heißt.
 
 ## Die Kamera
 - **Taster:** zum Einschalten etwa 2 Sekunden drücken. Zeigt der Taster nach oben, steht das Bild aufrecht.
-- **Schaltet sich selbst aus** nach etwa 2 Minuten ohne Verbindung zu einem Programm.
+- **Schaltet sich selbst aus** nach etwa 3 Minuten ohne Verbindung zu einem Programm.
 - So beobachtet an unseren zwei Kameras, andere Modelle können abweichen.
 
 | Licht | Bedeutung |

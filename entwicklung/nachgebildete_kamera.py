@@ -1,9 +1,9 @@
-"""Spielt 35 Sekunden lang eine Kamera auf 127.0.0.1. Dazu: python needlecam.py --test 127.0.0.1"""
+"""Spielt 45 Sekunden lang eine Kamera auf 127.0.0.1. Dazu: python needlecam.py --test 127.0.0.1"""
 import socket,io,time,select,random,struct
 from PIL import Image,ImageDraw
 c=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);c.bind(("127.0.0.1",61500))
 v=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);v.bind(("127.0.0.1",61501))
-p=None;n=0;end=time.time()+35;cmds=set()
+p=None;n=0;end=time.time()+45;cmds=set()
 while time.time()<end:
     for s in select.select([c,v],[],[],0.05)[0]:
         d,a=s.recvfrom(999);cmds.add(d.hex())

@@ -41,9 +41,9 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 |---|---|
 | Space bar or click into the image | Take a photo |
 | Double click, Esc | Full screen on, off |
-| Click / right-click a photo in the strip | Open / rotate, mirror, rename, cut, copy, delete |
+| Click / right-click a photo in the strip | Show it large until you move the camera, take a photo, click or press Esc / open, rotate, mirror, rename, cut, copy, delete |
 | “Rotate” | Rotates the image by 90°, saved per camera |
-| “Camera off” / “Connect” | Disconnects the camera, it then switches itself off in about 2 minutes. The program does not reconnect until you click “Connect”. |
+| “Camera off” / “Connect” | Disconnects the camera, it then switches itself off in about 3 minutes. The program looks for the camera again after a click on “Connect” or by itself after 3.5 minutes. |
 | ☰ Settings: Keep image upright | The image stays upright when you roll the camera. Looking straight down the sensor has no “up”, better turn it off there. |
 | ☰ Settings: Orientation arrow | Arrow at the top right: shows where the camera button points |
 | ☰ Settings: Switch off when still | Disconnects the camera after 2 to 30 minutes without movement (motion sensor). Off by default. Does not work reliably looking straight down, because the sensor value jumps there. |
@@ -51,7 +51,7 @@ Wi-Fi cameras with the **Taixin TXW810** chip whose network is called `softish-x
 
 ## The camera
 - **Button:** hold for about 2 seconds to switch on. If the button points up, the image is upright.
-- **Switches itself off** after about 2 minutes without a connection to a program.
+- **Switches itself off** after about 3 minutes without a connection to a program.
 - Seen with our two cameras, other models may behave differently.
 
 | Light | Meaning |

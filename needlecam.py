@@ -25,9 +25,10 @@ CAM = TEST or "192.168.1.1"
 ANZAHL = 6            # so viele letzte Fotos zeigt die Leiste
 DATEN = pathlib.Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericConfigLocation)) / NAME
 FOTOS = pathlib.Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.PicturesLocation)) / NAME
+PAUSE = 210           # Sekunden nach „Kamera aus“, dann ist sie aus und das Programm wartet wieder auf sie
 LOG, LOG_MAX = ORDNER / "log.txt", 200_000      # Byte, danach fällt die ältere Hälfte weg
 logsperre = threading.Lock()
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 uebersetzt = uebersetzer((QLocale.system().uiLanguages() or ["en"])[0][:2])     # Sprache des Systems
 
 
@@ -79,6 +80,7 @@ class Ruhe:
 
     def __init__(self):
         self.ref, self.foto, self.seit, self.letzt, self.fertig, self.winkel = None, None, 0, 0, False, None
+        self.bewegt = False                    # hat sich seit dem Anfang etwas bewegt?
 
     @staticmethod
     def abstand(a, b):
@@ -94,6 +96,7 @@ class Ruhe:
         k = k.point([max(0, min(255, round(i + 128 - m))) for i in range(256)])
         dreht = None not in (winkel, self.winkel) and abs((winkel - self.winkel + 180) % 360 - 180) > self.GRAD
         if self.ref is None or self.abstand(k, self.ref) > (self.UNRUHIG if dreht else self.RUHIG):
+            self.bewegt = self.bewegt or self.ref is not None
             self.ref, self.seit, self.fertig, self.winkel = k, zeit, False, winkel
         if self.fertig or zeit - self.seit < self.DAUER or (self.foto and self.abstand(k, self.foto) < self.ANDERS):
             return False
@@ -158,11 +161,13 @@ class Net(threading.Thread):
         self.ui, self.pl, self.led, self.led_neu, self.wahl, self.bekannt = ui, pl, led, True, wahl, bekannt
         self.fremd, self.aktiv, self.local, self.ohne_kabel = set(), None, "", None   # ohne_kabel None = nicht gefragt
         self.stop, self.frames, self.geweckt, self.ortung = threading.Event(), 0, 0, False; self.weckname = None; self.aus = False; self.ohne_wlan = 0
-        self.pause, self.still, self.aus_nach = None, Still(), 0    # pause: Text, warum getrennt ist; aus_nach: Minuten Stillstand, 0 = nie
+        self.pause, self.pause_bis, self.still, self.aus_nach = None, 0, Still(), 0    # pause: Text, warum getrennt ist; aus_nach: Minuten Stillstand, 0 = nie
 
     def run(self):
         while not self.stop.is_set():
             if self.pause:                     # nicht suchen und nicht verbinden, sonst bleibt die Kamera an
+                if time.time() > self.pause_bis:
+                    log("Pause zu Ende"); self.pause = None; self.ui.s_an.emit(False)
                 self.stop.wait(0.2); continue
             try:
                 if TEST or self.verbinden():
@@ -179,8 +184,9 @@ class Net(threading.Thread):
             self.pl.bt.suchen(False); self.pl.bt.zu()
 
     def trennen(self, grund=""):
-        """Kamera loslassen. Einen Ausschaltbefehl kennt sie nicht, ohne Verbindung geht sie nach etwa 2 Minuten selbst aus."""
-        self.pause = (grund + " " + t("Getrennt. Die Kamera schaltet sich in etwa 2 Minuten selbst aus. Weiter geht es mit „Verbinden“.")).strip()
+        """Kamera loslassen. Einen Ausschaltbefehl kennt sie nicht, ohne Verbindung geht sie nach etwa 3 Minuten selbst aus."""
+        self.pause_bis = time.time() + PAUSE
+        self.pause = (grund + " " + t("Getrennt. Die Kamera schaltet sich in etwa 3 Minuten selbst aus. Weiter geht es mit „Verbinden“ oder von selbst nach 3,5 Minuten.")).strip()
 
     def waehlen(self, namen):
         """Passende Kamera aus den sichtbaren; neue werden dem Nutzer gemeldet."""
@@ -334,15 +340,23 @@ def fotos_neueste():
 
 
 class Bild(QWidget):
-    """Livebild. Einfacher Klick = Foto (Bild vom Moment des Klicks), Doppelklick = Vollbild."""
+    """Livebild. Einfacher Klick = Foto (Bild vom Moment des Klicks), Doppelklick = Vollbild.
+    Ist foto gesetzt, zeigt es dieses gespeicherte Foto statt des Livebilds. Klick = zurück."""
     def __init__(self, ui):
         super().__init__(); self.ui, self.img, self.winkel, self.taster, self.blitz, self.merk = ui, None, None, None, False, None
+        self.foto, self.foto_text = None, ""
         self.setMinimumSize(320, 240)
-        self.t = QTimer(self, singleShot=True); self.t.timeout.connect(lambda: ui.sichern(*self.merk))
+        self.t = QTimer(self, singleShot=True); self.t.timeout.connect(lambda: ui.sichern(*self.merk) if self.merk else ui.ansicht_ende())
 
     def paintEvent(self, _):
         p = QPainter(self); p.fillRect(self.rect(), Qt.GlobalColor.black)
-        if self.img:
+        if self.foto:
+            p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+            g = self.foto.size().scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatio)
+            p.drawImage(QRectF((self.width() - g.width()) / 2, (self.height() - g.height()) / 2, g.width(), g.height()), self.foto)
+            z = QRectF(p.fontMetrics().boundingRect(self.foto_text)).adjusted(-8, -5, 8, 5); z.moveTo(8, 8)
+            p.fillRect(z, QColor(0, 0, 0, 170)); p.setPen(QColor("white")); p.drawText(z, Qt.AlignmentFlag.AlignCenter, self.foto_text)
+        elif self.img:
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             if self.winkel is not None:        # Drehungsausgleich: feste Größe, damit das Bild beim Drehen nicht pumpt
                 b, h = self.img.width(), self.img.height(); k = min(self.width(), self.height()) / max(b, h)
@@ -369,7 +383,7 @@ class Bild(QWidget):
 
     def mousePressEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton and not self.t.isActive():
-            self.merk = (self.ui.jpeg, self.ui.bild_t, self.ui.bild_d); self.t.start(QApplication.doubleClickInterval() + 50)
+            self.merk = None if self.foto else (self.ui.jpeg, self.ui.bild_t, self.ui.bild_d); self.t.start(QApplication.doubleClickInterval() + 50)
 
     def mouseDoubleClickEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton:
@@ -389,6 +403,7 @@ class UI(QWidget):
         self.jpeg, self.neu, self.bild_t, self.bild_d, self.glatt = None, None, 0, 0, Glatt()   # bild_d: Drehung des gezeigten Bilds
         self.je_kamera = c.get("je_kamera", {n: {"dreh": c.get("dreh", 0)} for n in c.get("kameras", [])})
         self.ton, self.ausgleich = c.get("ton", True), c.get("ausgleich", False)
+        self.ansicht, self.ansicht_ruhe = None, None              # gespeichertes Foto im großen Bild
         self.lage, self.ruhe = c.get("lage", False), None         # ruhe: Automatikfoto, nach dem Start immer aus
         self.net = Net(self, pl, c.get("led", 100), c.get("wahl"), c.get("kameras", []))
         self.net.aus_nach = c.get("aus_nach", 0)
@@ -403,7 +418,7 @@ class UI(QWidget):
         self.combo = QComboBox(); self.combo.setFocusPolicy(Qt.FocusPolicy.NoFocus); self.liste()
         self.combo.activated.connect(self.wechseln); h.addWidget(self.combo)
         b = self.an_aus = QPushButton(t("Kamera aus")); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.setEnabled(False)
-        b.setToolTip(t("Trennt die Kamera. Sie schaltet sich dann in etwa 2 Minuten selbst aus.")); b.clicked.connect(lambda: self.schalten()); h.addWidget(b)
+        b.setToolTip(t("Trennt die Kamera. Sie schaltet sich dann in etwa 3 Minuten selbst aus.")); b.clicked.connect(lambda: self.schalten()); h.addWidget(b)
         self.akku_lab = QLabel(t("Akku –")); h.addWidget(self.akku_lab)
         h.addWidget(QLabel(t("Licht")))
         s = self.regler = QSlider(Qt.Orientation.Horizontal); s.setFocusPolicy(Qt.FocusPolicy.NoFocus); s.setRange(0, 100)
@@ -413,7 +428,7 @@ class UI(QWidget):
         h.addStretch(1)
         self.lab = QLabel(""); self.lab.setWordWrap(True); self.lab.setContentsMargins(8, 0, 8, 6); v.addWidget(self.lab)
         QShortcut(QKeySequence(Qt.Key.Key_Space), self, self.foto)
-        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, lambda: self.isFullScreen() and self.vollbild())
+        QShortcut(QKeySequence(Qt.Key.Key_Escape), self, self.esc)
         self.s_status.connect(self.zeige_status); self.letzter = ""; self.s_neu.connect(self.neue_kamera); self.s_bild.connect(self.zeigen)
         self.s_kabel.connect(self.frage_kabel); self.s_ortung.connect(self.frage_ortung)
         self.s_akku.connect(self.akku); self.s_aus.connect(self.frage_wlan); self.s_an.connect(self.verbunden)
@@ -538,7 +553,7 @@ class UI(QWidget):
             t("Kostenlos für private und andere nicht gewerbliche Nutzung. Gewerbliche Nutzung ist nicht erlaubt.")
             + "\n" + t("Lizenz: {}", "PolyForm Noncommercial 1.0.0"),
             f"Python {sys.version.split()[0]}, Qt {qVersion()} (LGPL), Pillow, bleak")))
-        b = m.addButton(t("Lizenz anzeigen"), QMessageBox.ButtonRole.ActionRole); m.addButton(QMessageBox.StandardButton.Ok)
+        b = m.addButton(t("Lizenz anzeigen"), QMessageBox.ButtonRole.ActionRole); m.setEscapeButton(m.addButton(QMessageBox.StandardButton.Ok))    # sonst gehen (x) und Esc nicht
         b.clicked.connect(lambda: self.oeffnen(ORDNER / "LICENSE.md"))
         m.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose); m.open()
 
@@ -611,6 +626,10 @@ class UI(QWidget):
         self.area.winkel = None if w is None else self.bild_d
         self.area.img = q.transformed(QTransform().rotate(-self.dreh)) if w is None and self.dreh else q
         self.area.update()
+        if self.ansicht:                       # Kamera bewegt: zurück zum Livebild
+            self.ansicht_ruhe.neu(im, self.bild_t, getattr(j, "winkel", None))
+            if self.ansicht_ruhe.bewegt:
+                self.ansicht_ende()
         if self.ruhe and self.ruhe.neu(im, self.bild_t, getattr(j, "winkel", None)):
             self.foto()
 
@@ -622,7 +641,7 @@ class UI(QWidget):
             ensure_ascii=False, indent=1), "utf-8")
 
     def drehen(self):
-        self.net.still.bewegt()
+        self.ansicht_ende(); self.net.still.bewegt()
         self.von()[self.dreh_name] = (self.dreh + 270) % 360; self.speichern()
 
     def licht(self, w):
@@ -633,7 +652,7 @@ class UI(QWidget):
         self.sichern(self.jpeg, self.bild_t, self.bild_d)
 
     def sichern(self, jpeg, zeit, dreh):
-        self.net.still.bewegt()
+        self.ansicht_ende(); self.net.still.bewegt()
         if not jpeg or time.time() - zeit > 3:
             self.lab.setText(t("Kein Livebild, kein Foto.")); return
         f = FOTOS / datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f.jpg")
@@ -651,8 +670,36 @@ class UI(QWidget):
     def blitz_aus(self):
         self.area.blitz = False; self.area.update()
 
+    def ansehen(self, f):
+        """Klick auf ein kleines Foto: im großen Bild zeigen, noch ein Klick darauf: zurück"""
+        self.net.still.bewegt()
+        if f == self.ansicht:
+            self.ansicht_ende()
+        else:
+            self.ansicht, self.ansicht_ruhe = f, Ruhe(); self.ansicht_laden()
+
+    def ansicht_laden(self):
+        try:
+            with Image.open(self.ansicht) as im:
+                self.area.foto = qbild(ImageOps.exif_transpose(im))
+            self.area.foto_text = t("Foto {}   Klick oder Esc: zurück zum Livebild", self.ansicht.stem); self.area.update()
+        except (OSError, SyntaxError, ValueError):       # gelöscht, umbenannt oder defekt
+            self.ansicht_ende()
+
+    def ansicht_ende(self):
+        if self.ansicht:
+            self.ansicht = self.ansicht_ruhe = self.area.foto = None; self.area.update()
+
+    def esc(self):
+        if self.ansicht:
+            self.ansicht_ende()
+        elif self.isFullScreen():
+            self.vollbild()
+
     def fotos_zeigen(self):
-        """Die letzten Fotos, neuestes links. Klick öffnet das Foto."""
+        """Die letzten Fotos, neuestes links. Klick zeigt das Foto groß."""
+        if self.ansicht:                       # vielleicht gerade gedreht oder gelöscht
+            self.ansicht_laden()
         while self.fotos.count():
             w = self.fotos.takeAt(0).widget(); w.hide(); w.deleteLater()
         for f in fotos_neueste():
@@ -663,7 +710,7 @@ class UI(QWidget):
                 continue                        # gelöscht oder noch nicht fertig geschrieben
             b = QToolButton(); b.setAutoRaise(True); b.setFocusPolicy(Qt.FocusPolicy.NoFocus); b.setToolTip(f.name)
             b.setIcon(QIcon(QPixmap.fromImage(q))); b.setIconSize(QSize(128, 96))
-            b.clicked.connect(lambda _=False, f=f: self.oeffnen(f))
+            b.clicked.connect(lambda _=False, f=f: self.ansehen(f))
             b.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
             b.customContextMenuRequested.connect(lambda p, b=b, f=f: self.foto_menue(f).exec(b.mapToGlobal(p))); self.fotos.addWidget(b)
             if self.fotos.count() == ANZAHL:

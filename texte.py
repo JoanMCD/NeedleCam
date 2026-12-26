@@ -339,18 +339,18 @@ TEXTE = {
         "Éteindre la caméra si elle ne bouge pas",
         "Выключать камеру, если она неподвижна",
         "Wyłącz kamerę, gdy leży nieruchomo"),
-    "Trennt die Kamera. Sie schaltet sich dann in etwa 2 Minuten selbst aus.": (
-        "Disconnects the camera. It then switches itself off in about 2 minutes.",
-        "Desconecta la cámara. Después se apaga sola en unos 2 minutos.",
-        "Déconnecte la caméra. Elle s'éteint ensuite seule après environ 2 minutes.",
-        "Отключает связь с камерой. Затем она сама выключится примерно через 2 минуты.",
-        "Rozłącza kamerę. Potem wyłączy się sama po około 2 minutach."),
-    "Getrennt. Die Kamera schaltet sich in etwa 2 Minuten selbst aus. Weiter geht es mit „Verbinden“.": (
-        "Disconnected. The camera switches itself off in about 2 minutes. Click “Connect” to continue.",
-        "Desconectada. La cámara se apaga sola en unos 2 minutos. Para continuar, pulsa «Conectar».",
-        "Déconnectée. La caméra s'éteint seule dans environ 2 minutes. Pour continuer, cliquez sur « Connecter ».",
-        "Связь отключена. Камера сама выключится примерно через 2 минуты. Чтобы продолжить, нажмите «Подключить».",
-        "Rozłączono. Kamera wyłączy się sama po około 2 minutach. Aby kontynuować, kliknij „Połącz”."),
+    "Trennt die Kamera. Sie schaltet sich dann in etwa 3 Minuten selbst aus.": (
+        "Disconnects the camera. It then switches itself off in about 3 minutes.",
+        "Desconecta la cámara. Después se apaga sola en unos 3 minutos.",
+        "Déconnecte la caméra. Elle s'éteint ensuite seule après environ 3 minutes.",
+        "Отключает связь с камерой. Затем она сама выключится примерно через 3 минуты.",
+        "Rozłącza kamerę. Potem wyłączy się sama po około 3 minutach."),
+    "Getrennt. Die Kamera schaltet sich in etwa 3 Minuten selbst aus. Weiter geht es mit „Verbinden“ oder von selbst nach 3,5 Minuten.": (
+        "Disconnected. The camera switches itself off in about 3 minutes. Continues with “Connect” or by itself after 3.5 minutes.",
+        "Desconectada. La cámara se apaga sola en unos 3 minutos. Continúa con «Conectar» o por sí solo tras 3,5 minutos.",
+        "Déconnectée. La caméra s'éteint seule dans environ 3 minutes. Reprise avec « Connecter » ou d'elle-même après 3,5 minutes.",
+        "Связь отключена. Камера сама выключится примерно через 3 минуты. Продолжение по кнопке «Подключить» или автоматически через 3,5 минуты.",
+        "Rozłączono. Kamera wyłączy się sama po około 3 minutach. Wznowienie przyciskiem „Połącz” lub samoczynnie po 3,5 minuty."),
     "Die Kamera lag {} Minuten still.": (
         "The camera lay still for {} minutes.",
         "La cámara estuvo {} minutos sin moverse.",
@@ -369,6 +369,12 @@ TEXTE = {
         "Le capteur de position détecte si la caméra bouge. Photos, lumière et rotation comptent aussi comme utilisation. Sur un support, choisissez plutôt « jamais ».",
         "Датчик положения определяет, двигается ли камера. Фото, свет и поворот тоже считаются использованием. Если камера в держателе, лучше выбрать «никогда».",
         "Czujnik położenia wykrywa, czy kamera się porusza. Zdjęcia, światło i obracanie też liczą się jako użycie. W uchwycie lepiej wybrać „nigdy”."),
+    "Foto {}   Klick oder Esc: zurück zum Livebild": (
+        "Photo {}   Click or Esc: back to live image",
+        "Foto {}   Clic o Esc: volver a la imagen en directo",
+        "Photo {}   Clic ou Échap : retour à l'image en direct",
+        "Фото {}   Щелчок или Esc: назад к живому изображению",
+        "Zdjęcie {}   Kliknięcie lub Esc: powrót do obrazu na żywo"),
 }
 
 

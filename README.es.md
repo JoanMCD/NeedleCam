@@ -41,9 +41,9 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 |---|---|
 | Barra espaciadora o clic en la imagen | Hacer una foto |
 | Doble clic, Esc | Pantalla completa sí, no |
-| Clic / clic derecho en una foto de la tira | Abrir / girar, reflejar, cambiar nombre, cortar, copiar, eliminar |
+| Clic / clic derecho en una foto de la tira | Verla en grande hasta mover la cámara, hacer una foto, hacer clic o pulsar Esc / abrir, girar, reflejar, cambiar nombre, cortar, copiar, eliminar |
 | «Girar» | Gira la imagen 90°, se guarda para cada cámara |
-| «Apagar cámara» / «Conectar» | Desconecta la cámara, que se apaga sola en unos 2 minutos. El programa no vuelve a conectar hasta pulsar «Conectar». |
+| «Apagar cámara» / «Conectar» | Desconecta la cámara, que se apaga sola en unos 3 minutos. El programa vuelve a buscar la cámara al pulsar «Conectar» o por sí solo tras 3,5 minutos. |
 | ☰ Ajustes: Mantener la imagen derecha | La imagen sigue derecha al girar la cámara sobre su eje. Mirando en vertical hacia abajo el sensor no sabe dónde es arriba, allí es mejor desactivarlo. |
 | ☰ Ajustes: Flecha de orientación | Flecha arriba a la derecha: indica hacia dónde apunta el botón de la cámara |
 | ☰ Ajustes: Apagar si no se mueve | Desconecta la cámara tras 2 a 30 minutos sin movimiento (sensor de posición). Desactivado por defecto. Mirando en vertical hacia abajo no es fiable, porque el valor del sensor salta. |
@@ -51,7 +51,7 @@ Cámaras Wi-Fi con el chip **Taixin TXW810** cuya red se llama `softish-xxxxxx`.
 
 ## La cámara
 - **Botón:** mantener pulsado unos 2 segundos para encender. Si el botón apunta hacia arriba, la imagen está derecha.
-- **Se apaga sola** tras unos 2 minutos sin conexión con un programa.
+- **Se apaga sola** tras unos 3 minutos sin conexión con un programa.
 - Observado en nuestras dos cámaras, otros modelos pueden comportarse de otra forma.
 
 | Luz | Significado |

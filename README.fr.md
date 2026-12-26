@@ -41,9 +41,9 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 |---|---|
 | Barre d'espace ou clic dans l'image | Prendre une photo |
 | Double-clic, Échap | Plein écran, retour |
-| Clic / clic droit sur une photo de la bande | Ouvrir / pivoter, retourner, renommer, couper, copier, supprimer |
+| Clic / clic droit sur une photo de la bande | L'afficher en grand jusqu'à ce que vous bougiez la caméra, preniez une photo, cliquiez ou appuyiez sur Échap / ouvrir, pivoter, retourner, renommer, couper, copier, supprimer |
 | « Pivoter » | Pivote l'image de 90°, enregistré pour chaque caméra |
-| « Éteindre caméra » / « Connecter » | Déconnecte la caméra, qui s'éteint seule après environ 2 minutes. Le programme ne se reconnecte qu'après un clic sur « Connecter ». |
+| « Éteindre caméra » / « Connecter » | Déconnecte la caméra, qui s'éteint seule après environ 3 minutes. Le programme recherche de nouveau la caméra après un clic sur « Connecter » ou de lui-même après 3,5 minutes. |
 | ☰ Paramètres: Garder l'image droite | L'image reste droite quand vous tournez la caméra sur son axe. À la verticale vers le bas, le capteur ne connaît pas le haut : mieux vaut le désactiver. |
 | ☰ Paramètres: Flèche d'orientation | Flèche en haut à droite : indique où pointe le bouton de la caméra |
 | ☰ Paramètres: Éteindre si immobile | Déconnecte la caméra après 2 à 30 minutes sans mouvement (capteur de position). Désactivé par défaut. Peu fiable à la verticale vers le bas, car la valeur du capteur y saute. |
@@ -51,7 +51,7 @@ Caméras Wi-Fi avec la puce **Taixin TXW810** dont le réseau s'appelle `softish
 
 ## La caméra
 - **Bouton :** appuyer environ 2 secondes pour allumer. Si le bouton est en haut, l'image est droite.
-- **S'éteint seule** après environ 2 minutes sans connexion à un programme.
+- **S'éteint seule** après environ 3 minutes sans connexion à un programme.
 - Observé sur nos deux caméras, d'autres modèles peuvent se comporter différemment.
 
 | Voyant | Signification |
